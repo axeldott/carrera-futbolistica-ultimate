@@ -31,7 +31,7 @@
 
     #game-container {
       width: 100%;
-      max-width: 760px;
+      max-width: 780px;
       background: var(--bg-card);
       border: 1px solid var(--border-color);
       border-radius: 12px;
@@ -106,6 +106,69 @@
 
     .progreso-bloque.activo {
       background: #ffffff;
+    }
+
+    /* TABLA DE ESTADÍSTICAS POR COMPETICIÓN */
+    .tabla-stats-wrapper {
+      overflow-x: auto;
+      margin: 14px 0;
+      border-radius: 8px;
+      border: 1px solid var(--border-color);
+    }
+
+    table.tabla-stats {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+      text-align: center;
+      background: #0f172a;
+    }
+
+    table.tabla-stats th {
+      background: #1e3a8a;
+      color: #ffffff;
+      font-weight: 700;
+      padding: 10px 8px;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    table.tabla-stats th:first-child,
+    table.tabla-stats td:first-child {
+      text-align: left;
+      padding-left: 12px;
+      font-weight: 700;
+    }
+
+    table.tabla-stats td {
+      padding: 8px;
+      border-bottom: 1px solid #1e293b;
+      color: #e2e8f0;
+    }
+
+    table.tabla-stats tr.fila-total td {
+      background: rgba(56, 189, 248, 0.15);
+      font-weight: 800;
+      color: #38bdf8;
+      border-top: 1px solid #38bdf8;
+    }
+
+    .grid-posiciones {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+      gap: 10px;
+      margin: 16px 0;
+    }
+
+    select.select-pais {
+      width: 100%;
+      background: #0f172a;
+      color: #ffffff;
+      border: 1px solid #38bdf8;
+      border-radius: 8px;
+      padding: 12px 14px;
+      font-size: 1rem;
+      margin: 10px 0 18px 0;
+      cursor: pointer;
     }
 
     /* ESTILOS DE CARTA ULTIMATE TEAM */
@@ -346,6 +409,29 @@
       color: #fecaca;
     }
 
+    .cartel-resumen-anual {
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      border: 1px solid #38bdf8;
+      border-left: 6px solid #0284c7;
+      border-radius: 8px;
+      padding: 14px 18px;
+      margin: 14px 0;
+      line-height: 1.6;
+      color: #e2e8f0;
+    }
+
+    .cartel-resumen-anual.critico {
+      border-color: #ef4444;
+      border-left-color: #dc2626;
+      background: linear-gradient(135deg, rgba(127, 29, 29, 0.35) 0%, #0f172a 100%);
+    }
+
+    .cartel-resumen-anual.gloria {
+      border-color: #facc15;
+      border-left-color: #eab308;
+      background: linear-gradient(135deg, rgba(161, 98, 7, 0.3) 0%, #0f172a 100%);
+    }
+
     .cartel-moral {
       background: rgba(168, 85, 247, 0.15);
       border-left: 5px solid #a855f7;
@@ -366,6 +452,26 @@
       margin: 10px 0;
       line-height: 1.5;
       font-size: 0.95rem;
+    }
+
+    .cartel-clinica {
+      background: linear-gradient(135deg, rgba(6, 182, 212, 0.2) 0%, rgba(15, 23, 42, 0.95) 100%);
+      border-left: 5px solid #06b6d4;
+      color: #cffafe;
+      border-radius: 8px;
+      padding: 14px 16px;
+      margin: 15px 0;
+      line-height: 1.5;
+    }
+
+    .cartel-entreno {
+      background: linear-gradient(135deg, rgba(249, 115, 22, 0.2) 0%, rgba(15, 23, 42, 0.95) 100%);
+      border-left: 5px solid #f97316;
+      color: #ffedd5;
+      border-radius: 8px;
+      padding: 14px 16px;
+      margin: 15px 0;
+      line-height: 1.5;
     }
 
     .cartel-torneo-sel {
@@ -397,37 +503,6 @@
       padding: 14px 16px;
       margin: 15px 0;
       line-height: 1.5;
-    }
-
-    .cartel-fifa {
-      background: linear-gradient(135deg, #0284c7 0%, #1e1b4b 100%);
-      border-left: 5px solid #38bdf8;
-      color: #e0f2fe;
-      border-radius: 8px;
-      padding: 14px 16px;
-      margin: 15px 0;
-      line-height: 1.5;
-    }
-
-    .cartel-noticia {
-      background: linear-gradient(135deg, #111827 0%, #1f2937 100%);
-      border: 2px solid #e11d48;
-      border-radius: 10px;
-      padding: 16px 18px;
-      margin: 15px 0;
-      box-shadow: 0 4px 15px rgba(225, 29, 72, 0.2);
-    }
-
-    .badge-prensa {
-      display: inline-block;
-      background: #e11d48;
-      color: #ffffff;
-      font-size: 0.72rem;
-      font-weight: 800;
-      letter-spacing: 1px;
-      padding: 2px 7px;
-      border-radius: 3px;
-      margin-bottom: 8px;
     }
 
     .oferta-card {
@@ -579,7 +654,7 @@
     const tier4 = ["Nigeria", "Costa de Marfil", "Camerún", "Egipto", "Ghana", "Grecia", "Noruega", "Corea del Sur", "Australia", "Paraguay", "Perú"];
     const tier5 = ["Islandia", "Bolivia", "Venezuela", "Costa Rica", "Jamaica", "Honduras", "Panamá", "Argelia", "Mali", "Irán", "Catar", "Nueva Zelanda"];
 
-    const paisesMundo = [...tier1, ...tier2, ...tier3, ...tier4, ...tier5];
+    const paisesMundo = [...tier1, ...tier2, ...tier3, ...tier4, ...tier5].sort((a, b) => a.localeCompare(b));
 
     function obtenerTierPais(pais) {
       if (tier1.includes(pais)) return { tier: 1, minMediaSel: 73, probCont: 52, probMun: 38, probRes: 30, reqCont: 76, reqMun: 80 };
@@ -604,43 +679,42 @@
       return "Copa de las Naciones de la OFC";
     }
 
-    // Nombres oficiales en su idioma original
     function obtenerTitulosRealesClub(club) {
       const c = club.toLowerCase();
       if (c.includes("madrid") || c.includes("barcelona") || c.includes("athletic") || c.includes("sociedad") || c.includes("valencia") || c.includes("betis") || c.includes("villarreal") || c.includes("girona") || c.includes("celta") || c.includes("sevilla")) {
-        return { liga: "La Liga", copa: "Copa del Rey", supercopa: "Supercopa de España", iconoLiga: "🇪🇸" };
+        return { pais: "España", liga: "La Liga", copa: "Copa del Rey", copaSecundaria: null, supercopa: "Supercopa de España", iconoLiga: "🇪🇸" };
       }
       if (c.includes("manchester") || c.includes("liverpool") || c.includes("arsenal") || c.includes("chelsea") || c.includes("tottenham") || c.includes("aston villa") || c.includes("newcastle") || c.includes("west ham") || c.includes("brighton") || c.includes("everton") || c.includes("wolverhampton")) {
-        return { liga: "Premier League", copa: "FA Cup", supercopa: "FA Community Shield", iconoLiga: "🦁" };
+        return { pais: "Inglaterra", liga: "Premier League", copa: "FA Cup", copaSecundaria: "EFL Cup (Carabao Cup)", supercopa: "FA Community Shield", iconoLiga: "🦁" };
       }
       if (c.includes("milan") || c.includes("inter") || c.includes("juventus") || c.includes("atalanta") || c.includes("roma") || c.includes("napoli") || c.includes("fiorentina") || c.includes("lazio")) {
-        return { liga: "Serie A", copa: "Coppa Italia", supercopa: "Supercoppa Italiana", iconoLiga: "🇮🇹" };
+        return { pais: "Italia", liga: "Serie A", copa: "Coppa Italia", copaSecundaria: null, supercopa: "Supercoppa Italiana", iconoLiga: "🇮🇹" };
       }
       if (c.includes("bayern") || c.includes("dortmund") || c.includes("leverkusen") || c.includes("frankfurt") || c.includes("stuttgart") || c.includes("leipzig")) {
-        return { liga: "Bundesliga", copa: "DFB-Pokal", supercopa: "DFL-Supercup", iconoLiga: "🇩🇪" };
+        return { pais: "Alemania", liga: "Bundesliga", copa: "DFB-Pokal", copaSecundaria: null, supercopa: "DFL-Supercup", iconoLiga: "🇩🇪" };
       }
       if (c.includes("paris") || c.includes("lyon") || c.includes("mónaco") || c.includes("lille")) {
-        return { liga: "Ligue 1", copa: "Coupe de France", supercopa: "Trophée des Champions", iconoLiga: "🇫🇷" };
+        return { pais: "Francia", liga: "Ligue 1", copa: "Coupe de France", copaSecundaria: null, supercopa: "Trophée des Champions", iconoLiga: "🇫🇷" };
       }
       if (c.includes("benfica") || c.includes("sporting") || c.includes("porto")) {
-        return { liga: "Primeira Liga", copa: "Taça de Portugal", supercopa: "Supertaça Cândido de Oliveira", iconoLiga: "🇵🇹" };
+        return { pais: "Portugal", liga: "Primeira Liga", copa: "Taça de Portugal", copaSecundaria: "Taça da Liga", supercopa: "Supertaça Cândido de Oliveira", iconoLiga: "🇵🇹" };
       }
       if (c.includes("ajax") || c.includes("psv") || c.includes("feyenoord")) {
-        return { liga: "Eredivisie", copa: "KNVB Beker", supercopa: "Johan Cruijff Schaal", iconoLiga: "🇳🇱" };
+        return { pais: "Países Bajos", liga: "Eredivisie", copa: "KNVB Beker", copaSecundaria: null, supercopa: "Johan Cruijff Schaal", iconoLiga: "🇳🇱" };
       }
       if (c.includes("river") || c.includes("boca")) {
-        return { liga: "Liga Profesional de Fútbol", copa: "Copa Argentina", supercopa: "Supercopa Argentina", iconoLiga: "🇦🇷" };
+        return { pais: "Argentina", liga: "Liga Profesional de Fútbol", copa: "Copa Argentina", copaSecundaria: null, supercopa: "Supercopa Argentina", iconoLiga: "🇦🇷" };
       }
       if (c.includes("santos") || c.includes("flamengo")) {
-        return { liga: "Campeonato Brasileiro Série A", copa: "Copa do Brasil", supercopa: "Supercopa Rei", iconoLiga: "🇧🇷" };
+        return { pais: "Brasil", liga: "Campeonato Brasileiro Série A", copa: "Copa do Brasil", copaSecundaria: null, supercopa: "Supercopa Rei", iconoLiga: "🇧🇷" };
       }
       if (c.includes("al-hilal") || c.includes("al-nassr")) {
-        return { liga: "Roshn Saudi League", copa: "King's Cup", supercopa: "Saudi Super Cup", iconoLiga: "🇸🇦" };
+        return { pais: "Arabia Saudí", liga: "Roshn Saudi League", copa: "King's Cup", copaSecundaria: null, supercopa: "Saudi Super Cup", iconoLiga: "🇸🇦" };
       }
       if (c.includes("miami") || c.includes("galaxy")) {
-        return { liga: "Major League Soccer", copa: "U.S. Open Cup", supercopa: "Supporters' Shield", iconoLiga: "🇺🇸" };
+        return { pais: "Estados Unidos", liga: "Major League Soccer", copa: "U.S. Open Cup", copaSecundaria: null, supercopa: "Supporters' Shield", iconoLiga: "🇺🇸" };
       }
-      return { liga: "J1 League", copa: "Emperor's Cup", supercopa: "Japanese Super Cup", iconoLiga: "🇯🇵" };
+      return { pais: "Japón", liga: "J1 League", copa: "Emperor's Cup", copaSecundaria: null, supercopa: "Japanese Super Cup", iconoLiga: "🇯🇵" };
     }
 
     const listaPosiciones = [
@@ -714,9 +788,21 @@
       numeroFicha: 1,
       totalFichas: 11,
       modoJuego: 11,
+      arquetipo: {
+        velVsTec: "equilibrado",
+        golVsEquipo: "equilibrado",
+        fisVsAgil: "equilibrado",
+        gkEstilo: "equilibrado",
+        gkPies: "equilibrado",
+        gkArea: "equilibrado"
+      },
+      puestoEnVentaPorMister: false,
+      estrellatoConsolidadoEnClub: false,
       retiradoSeleccion: false,
       retiradoFutbol: false,
       seHaOperado: false,
+      numOperaciones: 0,
+      tipoUltimaLesion: "",
       tieneDietaEstricta: false,
       haDesobedecido: false,
       haExigidoDinero: false,
@@ -838,7 +924,10 @@
       if (player.posicion.includes("Delantero") || player.posicion.includes("Extremo")) factorPos = 1.15;
       else if (player.posicion === "Portero") factorPos = 0.8;
 
-      let val = Math.max(0.5, Math.round(base * factorEdad * factorPos * 10) / 10);
+      // Ventaja de mercado de ser Zurdo (+15% por escasez de zurdos de élite)
+      let factorPie = (player.pieHabil === "Zurdo") ? 1.15 : ((player.pieHabil === "Ambidiestro") ? 1.10 : 1.0);
+
+      let val = Math.max(0.5, Math.round(base * factorEdad * factorPos * factorPie * 10) / 10);
       player.valorMercado = val;
       if (val > player.valorMercadoRecord) {
         player.valorMercadoRecord = val;
@@ -861,10 +950,13 @@
 
     function aplicarDeltaMedia(delta) {
       if (delta > 0) {
+        const esTecnicoLongevo = (player.arquetipo.velVsTec === "tecnico" || player.arquetipo.gkEstilo === "sobrio");
         if (player.edad >= 33) {
-          delta = (randomInt(1, 100) <= 25) ? 1 : 0;
+          const probSubidaVet = esTecnicoLongevo ? 38 : 22;
+          delta = (randomInt(1, 100) <= probSubidaVet) ? 1 : 0;
         } else if (player.edad >= 30) {
-          delta = (delta >= 2) ? 1 : ((randomInt(1, 100) <= 50) ? 1 : 0);
+          const probSubidaTreinta = esTecnicoLongevo ? 62 : 45;
+          delta = (delta >= 2) ? 1 : ((randomInt(1, 100) <= probSubidaTreinta) ? 1 : 0);
         } else if (player.media >= 88) {
           delta = (delta >= 2) ? 1 : 0;
         } else if (player.media >= 83 && delta >= 3) {
@@ -874,6 +966,29 @@
       player.media = Math.min(99, Math.max(40, player.media + delta));
       actualizarPrimeSiProcede();
       calcularValorMercado();
+    }
+
+    function calcularProbabilidadCirugia() {
+      let prob = 64;
+      if (player.tipoUltimaLesion === "grave") prob -= 12;
+      if (player.numOperaciones > 0) prob -= (player.numOperaciones * 14);
+      if (player.historialLesiones >= 3) prob -= 8;
+      if (player.edad >= 31) prob -= 10;
+      if (player.tieneDietaEstricta) prob += 8;
+      return Math.min(85, Math.max(25, prob));
+    }
+
+    function calcularProbabilidadEntrenoIntenso() {
+      let prob = 74;
+      if (player.edad <= 23) prob += 8;
+      if (player.edad >= 30) prob -= 14;
+      if (player.edad >= 34) prob -= 12;
+      if (player.desgasteFisicoAcumulado >= 3) prob -= 15;
+      if (player.historialLesiones >= 2) prob -= 10;
+      if (player.arquetipo.velVsTec === "velocista") prob -= 6;
+      if (player.pieHabil === "Ambidiestro") prob -= 5; // Desventaja de ser ambidiestro: mayor fatiga muscular
+      if (player.tieneDietaEstricta) prob += 10;
+      return Math.min(90, Math.max(25, prob));
     }
 
     function generarDetalleContrato(clubDestino) {
@@ -910,11 +1025,76 @@
       };
     }
 
+    function generarResumenAnualContextual(suerte, nuevosTitulos, esAtacante, esMedio, esDefensa, esPortero) {
+      const esClubGrande = clubesEuropaTop.includes(player.club);
+      const esClubMedio = clubesEuropaMedios.includes(player.club);
+      const ganoChampions = nuevosTitulos.includes("UEFA Champions League");
+      const infoLiga = obtenerTitulosRealesClub(player.club);
+      const ganoLiga = nuevosTitulos.includes(infoLiga.liga);
+
+      let claseBox = "cartel-resumen-anual";
+      let tituloNotificacion = "📅 RESUMEN DEL AÑO NATURAL";
+      let textoResumen = "";
+      let consecuenciaTexto = "";
+
+      if (suerte < 32 && (esClubGrande || esClubMedio)) {
+        claseBox += " critico";
+        tituloNotificacion = "🚨 BALANCE ANUAL CRÍTICO: SEÑALADO POR LA DIRECTIVA";
+        player.puestoEnVentaPorMister = true;
+
+        if (esDefensa) {
+          textoResumen = `En la vuelta de las semifinales de Champions con el <strong>${player.club}</strong>, provocas un penalti absurdo en el minuto 86 que te cuesta la expulsión y la eliminación europea. La prensa te señala como el gran culpable del fracaso del curso.`;
+        } else if (esPortero) {
+          textoResumen = `Cometes dos errores gravísimos de blocaje en los duelos directos por <strong>${infoLiga.liga}</strong> y la eliminatoria europea con el <strong>${player.club}</strong>. El estadio entero te pita cada vez que tocas el balón.`;
+        } else if (esMedio) {
+          textoResumen = `Una pérdida de balón tuya en el mediocampo en los últimos minutos de la eliminatoria continental condena al <strong>${player.club}</strong>. Tu irregularidad agota la paciencia de la cúpula deportiva.`;
+        } else {
+          textoResumen = `Fallas tres ocasiones clarísimas a puerta vacía en el partido decisivo por el título con el <strong>${player.club}</strong> y encadenas una sequía goleadora alarmante.`;
+        }
+        consecuenciaTexto = "⚠️ <strong>Consecuencia directa:</strong> El entrenador pierde la confianza en ti y la dirección deportiva te declara transferible para el próximo mercado.";
+
+      } else if (suerte >= 82 && (ganoChampions || ganoLiga)) {
+        claseBox += " gloria";
+        tituloNotificacion = "👑 BALANCE ANUAL HISTÓRICO: ÍDOLO DE LA AFICIÓN";
+        player.estrellatoConsolidadoEnClub = true;
+
+        if (esDefensa) {
+          textoResumen = `Temporada imperial liderando la zaga de <strong>${player.club}</strong>. Tu exhibición defensiva en la final continental y tu regularidad en <strong>${infoLiga.liga}</strong> te consolidan como un emblema intocable del vestuario.`;
+        } else if (esPortero) {
+          textoResumen = `Noche eterna bajo los palos del <strong>${player.club}</strong>: detienes dos penaltis decisivos en la tanda europea y cierras el año como el guardameta menos goleado de <strong>${infoLiga.liga}</strong>.`;
+        } else if (esMedio) {
+          textoResumen = `Recital de control y temple en el centro del campo de <strong>${player.club}</strong>. Dirigiste cada transición ofensiva para conquistar <strong>${ganoChampions ? 'la UEFA Champions League' : infoLiga.liga}</strong>.`;
+        } else {
+          textoResumen = `Año de ensueño en <strong>${player.club}</strong>: tus goles decisivos en las noches grandes decantaron la balanza para levantar <strong>${ganoChampions ? 'la UEFA Champions League' : infoLiga.liga}</strong>.`;
+        }
+        consecuenciaTexto = "✨ <strong>Consecuencia directa:</strong> La directiva te blinda como piedra angular del proyecto y tu prestigio mundial se dispara (+1 de media adicional).";
+        aplicarDeltaMedia(1);
+
+      } else if (suerte >= 65 && !esClubGrande) {
+        tituloNotificacion = "📈 BALANCE ANUAL DESTACADO: EN EL RADAR DE EUROPA";
+        textoResumen = `Sostienes al <strong>${player.club}</strong> durante todo el año natural con actuaciones memorables frente a los rivales más poderosos de <strong>${infoLiga.liga}</strong>. Los ojeadores de las grandes potencias no se pierden ni un partido tuyo.`;
+        consecuenciaTexto = "🔭 <strong>Consecuencia directa:</strong> Varios clubes de Champions League preparan informes para intentar ficharte en el despacho.";
+
+      } else {
+        tituloNotificacion = "📅 BALANCE DEL AÑO NATURAL: CONTINUIDAD Y TRABAJO";
+        textoResumen = `Cierras el año natural en <strong>${player.club}</strong> alternando grandes tardes de fútbol en <strong>${infoLiga.liga}</strong> con partidos más discretos, cumpliendo con los objetivos mínimos del cuerpo técnico.`;
+        consecuenciaTexto = "📌 <strong>Consecuencia directa:</strong> Mantienes tu estatus actual en la plantilla de cara a la próxima ventana de decisiones.";
+      }
+
+      return `
+        <div class="${claseBox}">
+          <div style="font-weight: 800; font-size: 1.02rem; margin-bottom: 6px; color: #ffffff;">${tituloNotificacion}</div>
+          <div style="font-size: 0.94rem; margin-bottom: 8px;">${textoResumen}</div>
+          <div style="font-size: 0.88rem; background: rgba(0,0,0,0.3); padding: 7px 10px; border-radius: 5px;">${consecuenciaTexto}</div>
+        </div>
+      `;
+    }
+
+    // Crónica 100% coherente con las cifras exactas generadas en el torneo
     function generarCronicaTorneoSeleccion(nombreTorneo, ganoTorneo, esAtacante, esMedio, esDefensa, esPortero) {
       const tInfo = obtenerTierPais(player.nacionalidad);
       let faseAlcanzada = "";
       let partidosTorneo = 3;
-      let relato = "";
 
       if (ganoTorneo) {
         faseAlcanzada = "🏆 CAMPEÓN ABSOLUTO";
@@ -940,86 +1120,107 @@
       }
 
       const nivelAlto = player.media >= 84;
+      let g = 0;
+      let a = 0;
+      let pc = 0;
+      let rec = 0;
+      let par = 0;
+      let prec = 0;
+      let relato = "";
       let statsTorneo = "";
 
       if (esAtacante) {
-        const g = nivelAlto ? randomInt(Math.max(1, partidosTorneo - 3), partidosTorneo) : randomInt(0, 2);
-        const a = nivelAlto ? randomInt(1, 3) : randomInt(0, 1);
-        player.golesSeleccion += g;
-        player.asistenciasSeleccion += a;
+        g = nivelAlto ? randomInt(1, partidosTorneo) : randomInt(0, 2);
+        a = nivelAlto ? randomInt(0, 3) : randomInt(0, 1);
         statsTorneo = `${g} goles y ${a} asistencias`;
 
-        if (ganoTorneo) {
-          relato = `Disputaste los ${partidosTorneo} encuentros liderando el frente ofensivo de <strong>${player.nacionalidad}</strong> con ${statsTorneo}. Tus goles en las eliminatorias fueron decisivos para levantar el trofeo de <strong>${nombreTorneo}</strong>.`;
-        } else if (nivelAlto) {
-          relato = `Juegas ${partidosTorneo} partidos, suficientes para dar una master-class ofensiva de ${statsTorneo} que pasará a la historia de tu país. Sin embargo, el colectivo no acompañó y tu selección se quedó en: <strong>${faseAlcanzada}</strong>.`;
+        if (g >= 4) {
+          relato = ganoTorneo
+            ? `Disputaste los ${partidosTorneo} partidos liderando el ataque de <strong>${player.nacionalidad}</strong> con una exhibición histórica de <strong>${g} goles y ${a} asistencias</strong>. Tus dianas fueron decisivas para conquistar el trofeo de <strong>${nombreTorneo}</strong>.`
+            : `Juegas ${partidosTorneo} partidos, suficientes para firmar una master-class ofensiva de <strong>${g} goles y ${a} asistencias</strong> que pasará a la historia de tu país. Sin embargo, el bloque no acompañó y tu selección cayó en: <strong>${faseAlcanzada}</strong>.`;
+        } else if (g >= 2) {
+          relato = ganoTorneo
+            ? `Aportaste ${g} goles y ${a} asistencias en ${partidosTorneo} encuentros, apareciendo en momentos clave para que <strong>${player.nacionalidad}</strong> levantara el trofeo de <strong>${nombreTorneo}</strong>.`
+            : `Disputas ${partidosTorneo} encuentros dejando ${g} goles y ${a} asistencias en tu cuenta particular, pero no fue suficiente para evitar la eliminación en: <strong>${faseAlcanzada}</strong>.`;
         } else {
-          relato = `Participas en ${partidosTorneo} partidos aportando ${statsTorneo}, pero te costó superar a las defensas rivales. Tu selección finaliza el torneo en: <strong>${faseAlcanzada}</strong>.`;
+          relato = ganoTorneo
+            ? `A pesar de cerrar el torneo con cifras discretas de cara a puerta (${g} goles y ${a} asistencias en ${partidosTorneo} partidos), tu trabajo de desgaste ayudó a <strong>${player.nacionalidad}</strong> a proclamarse campeona.`
+            : `Tuviste un torneo gris sin acierto rematador (${g} goles y ${a} asistencias en ${partidosTorneo} partidos). Tu selección se despide en: <strong>${faseAlcanzada}</strong>.`;
         }
       } else if (esMedio) {
-        const g = nivelAlto ? randomInt(1, 2) : randomInt(0, 1);
-        const a = nivelAlto ? randomInt(2, 4) : randomInt(0, 2);
-        const prec = nivelAlto ? randomInt(89, 94) : randomInt(81, 86);
-        player.golesSeleccion += g;
-        player.asistenciasSeleccion += a;
-        statsTorneo = `${a} asistencias, ${g} goles y un ${prec}% de precisión de pase`;
+        g = nivelAlto ? randomInt(0, 2) : randomInt(0, 1);
+        a = nivelAlto ? randomInt(1, 4) : randomInt(0, 2);
+        prec = nivelAlto ? randomInt(89, 94) : randomInt(81, 86);
+        statsTorneo = `${a} asistencias, ${g} goles y ${prec}% de precisión de pase`;
 
-        if (ganoTorneo) {
-          relato = `Fuiste la brújula total en los ${partidosTorneo} partidos de <strong>${nombreTorneo}</strong> (${statsTorneo}), manejando los tiempos de cada partido hasta coronaros campeones.`;
-        } else if (nivelAlto) {
-          relato = `Distribuiste juego magistralmente durante ${partidosTorneo} partidos firmando ${statsTorneo}. Pese a tu exhibición en la sala de máquinas, el camino terminó en: <strong>${faseAlcanzada}</strong>.`;
+        if (a >= 3 || g >= 2) {
+          relato = ganoTorneo
+            ? `Fuiste el director de orquesta en los ${partidosTorneo} partidos de <strong>${nombreTorneo}</strong> (${statsTorneo}), decidiendo eliminatorias hasta levantar el título.`
+            : `Distribuiste juego magistralmente durante ${partidosTorneo} partidos firmando ${statsTorneo}. Pese a tu recital en la sala de máquinas, el camino terminó en: <strong>${faseAlcanzada}</strong>.`;
         } else {
-          relato = `Cumpliste con trabajo de desgaste en ${partidosTorneo} encuentros (${statsTorneo}), aunque el equipo sufrió para dominar la posesión. Resultado final: <strong>${faseAlcanzada}</strong>.`;
+          relato = ganoTorneo
+            ? `Cumpliste con equilibrio táctico y sacrificio en los ${partidosTorneo} encuentros (${statsTorneo}) para sostener a <strong>${player.nacionalidad}</strong> rumbo al campeonato.`
+            : `Aportaste trabajo gris en ${partidosTorneo} partidos (${statsTorneo}), pero al equipo le faltó profundidad ofensiva. Resultado final: <strong>${faseAlcanzada}</strong>.`;
         }
       } else if (esDefensa) {
-        const rec = partidosTorneo * (nivelAlto ? randomInt(6, 9) : randomInt(3, 5));
-        const pc = Math.max(0, partidosTorneo - randomInt(2, 4));
-        statsTorneo = `${rec} recuperaciones clave y ${pc} porterías a cero`;
+        rec = partidosTorneo * (nivelAlto ? randomInt(6, 9) : randomInt(3, 5));
+        pc = ganoTorneo ? randomInt(3, 5) : Math.max(0, partidosTorneo - randomInt(2, 4));
+        g = randomInt(0, 1);
+        a = (player.posicion.includes("Lateral") || player.posicion.includes("Carrilero")) ? randomInt(0, 2) : 0;
+        statsTorneo = `${rec} recuperaciones, ${pc} porterías a cero y ${g} goles`;
 
-        if (ganoTorneo) {
-          relato = `Erigiste un muro infranqueable durante los ${partidosTorneo} encuentros de <strong>${nombreTorneo}</strong> (${statsTorneo}), secando a los mejores delanteros del torneo hasta levantar la copa.`;
-        } else if (nivelAlto) {
-          relato = `Firmaste un torneo imperial en defensa con ${statsTorneo} en ${partidosTorneo} partidos, pero errores puntuales en ataque condenaron a ${player.nacionalidad} en: <strong>${faseAlcanzada}</strong>.`;
+        if (pc >= 3) {
+          relato = ganoTorneo
+            ? `Erigiste un muro infranqueable durante los ${partidosTorneo} encuentros de <strong>${nombreTorneo}</strong> (${statsTorneo}), dejando la portería a cero en ${pc} ocasiones hasta conquistar la copa.`
+            : `Firmaste un torneo muy sólido en defensa con ${statsTorneo} en ${partidosTorneo} partidos, pero la falta de gol condenó a ${player.nacionalidad} en: <strong>${faseAlcanzada}</strong>.`;
         } else {
-          relato = `Disputaste ${partidosTorneo} encuentros sumando ${statsTorneo}, sufriendo ante la velocidad de los extremos rivales. Eliminación en: <strong>${faseAlcanzada}</strong>.`;
+          relato = ganoTorneo
+            ? `Superaste eliminatorias de alta exigencia en ${partidosTorneo} partidos (${statsTorneo}) hasta coronarte campeón con <strong>${player.nacionalidad}</strong>.`
+            : `Disputaste ${partidosTorneo} encuentros sumando ${statsTorneo}, sufriendo ante los ataques rivales. Eliminación en: <strong>${faseAlcanzada}</strong>.`;
         }
       } else {
-        const par = partidosTorneo * (nivelAlto ? randomInt(4, 6) : randomInt(2, 4));
-        const pc = Math.max(0, partidosTorneo - randomInt(2, 4));
+        par = partidosTorneo * (nivelAlto ? randomInt(4, 6) : randomInt(2, 4));
+        pc = ganoTorneo ? randomInt(3, 5) : Math.max(0, partidosTorneo - randomInt(2, 4));
         statsTorneo = `${par} paradas salvadoras y ${pc} porterías a cero`;
 
-        if (ganoTorneo) {
-          relato = `Fuiste el ángel de la guarda de <strong>${player.nacionalidad}</strong> en los ${partidosTorneo} partidos con ${statsTorneo}, incluyendo manos milagrosas en las eliminatorias para conquistar <strong>${nombreTorneo}</strong>.`;
-        } else if (nivelAlto) {
-          relato = `Sostuviste a tu país bajo palos durante ${partidosTorneo} encuentros con ${statsTorneo}. Tu actuación fue heroica, pero no bastó para evitar caer en: <strong>${faseAlcanzada}</strong>.`;
+        if (par >= 18) {
+          relato = ganoTorneo
+            ? `Fuiste el héroe bajo palos de <strong>${player.nacionalidad}</strong> en los ${partidosTorneo} partidos con ${statsTorneo}, sosteniendo al equipo en las eliminatorias hasta ganar <strong>${nombreTorneo}</strong>.`
+            : `Sostuviste a tu país con ${statsTorneo} en ${partidosTorneo} encuentros. Tu actuación fue heroica, pero no bastó para evitar caer en: <strong>${faseAlcanzada}</strong>.`;
         } else {
-          relato = `Defendiste la portería en ${partidosTorneo} encuentros logrando ${statsTorneo}, encajando goles difíciles de detener. El torneo concluyó en: <strong>${faseAlcanzada}</strong>.`;
+          relato = ganoTorneo
+            ? `Cumpliste con seguridad en los ${partidosTorneo} encuentros logrando ${statsTorneo} para alzarte con <strong>${nombreTorneo}</strong>.`
+            : `Defendiste la portería en ${partidosTorneo} partidos sumando ${statsTorneo}, encajando goles decisivos. El torneo concluyó en: <strong>${faseAlcanzada}</strong>.`;
         }
       }
 
       player.partidosSeleccion += partidosTorneo;
+      player.golesSeleccion += g;
+      player.asistenciasSeleccion += a;
 
-      return `
-        <div class="cartel-torneo-sel">
-          <div style="font-weight: 800; font-size: 1.05rem; color: #facc15; margin-bottom: 6px;">
-            🌍 CRÓNICA DEL TORNEO: ${nombreTorneo.toUpperCase()} (${player.nacionalidad})
+      return {
+        html: `
+          <div class="cartel-torneo-sel">
+            <div style="font-weight: 800; font-size: 1.05rem; color: #facc15; margin-bottom: 6px;">
+              🌍 CRÓNICA DEL TORNEO: ${nombreTorneo.toUpperCase()} (${player.nacionalidad})
+            </div>
+            <div style="font-size: 0.94rem; margin-bottom: 8px;">${relato}</div>
+            <div style="font-size: 0.85rem; background: rgba(0,0,0,0.3); padding: 6px 10px; border-radius: 5px; color: #bae6fd;">
+              📌 <strong>Balance exacto del torneo:</strong> ${partidosTorneo} partidos · ${statsTorneo} · Resultado: <strong>${faseAlcanzada}</strong>
+            </div>
           </div>
-          <div style="font-size: 0.94rem; margin-bottom: 8px;">${relato}</div>
-          <div style="font-size: 0.85rem; background: rgba(0,0,0,0.3); padding: 6px 10px; border-radius: 5px; color: #bae6fd;">
-            📌 <strong>Balance del torneo:</strong> ${partidosTorneo} partidos · ${statsTorneo} · Resultado: <strong>${faseAlcanzada}</strong>
-          </div>
-        </div>
-      `;
+        `,
+        stats: { pj: partidosTorneo, g: g, a: a, pc: pc }
+      };
     }
 
-    // Extraer apellido completo (soporta apellidos compuestos como "Di María", "De Bruyne", "Van Dijk")
     function obtenerApellidoCompleto(nombreCompleto) {
       const partes = nombreCompleto.trim().split(/\s+/);
       if (partes.length <= 1) return nombreCompleto.toUpperCase();
       return partes.slice(1).join(" ").toUpperCase();
     }
 
-    // Generador de Carta FIFA Ultimate Team en tu Prime
+    // Generador de Carta FIFA Ultimate Team influenciada por posición, arquetipo y pierna hábil
     function generarCartaUltimateTeam() {
       const ovr = player.mediaPrime;
       const pos = player.posicionPrime || player.posicion;
@@ -1030,76 +1231,101 @@
       const apellidoCompleto = obtenerApellidoCompleto(player.nombre);
       const esIcono = ovr >= 90;
 
-      const clamp = (val) => Math.min(99, Math.max(35, Math.round(val)));
+      const clamp = (val) => Math.min(99, Math.max(30, Math.round(val)));
 
       let s1, s2, s3, s4, s5, s6;
 
       if (pos === "Portero") {
-        s1 = { lbl: "EST", val: clamp(ovr + randomInt(-2, 3)) };
-        s2 = { lbl: "PAR", val: clamp(ovr + randomInt(-2, 2)) };
-        s3 = { lbl: "SAQ", val: clamp(ovr + randomInt(-6, 1)) };
-        s4 = { lbl: "REF", val: clamp(ovr + randomInt(0, 4)) };
-        s5 = { lbl: "VEL", val: clamp(ovr - randomInt(25, 38)) };
-        s6 = { lbl: "POS", val: clamp(ovr + randomInt(-1, 3)) };
-      } else if (pos === "Delantero Centro") {
-        s1 = { lbl: "RIT", val: clamp(ovr + randomInt(-4, 3)) };
-        s2 = { lbl: "TIR", val: clamp(ovr + randomInt(0, 4)) };
-        s3 = { lbl: "PAS", val: clamp(ovr - randomInt(8, 16)) };
-        s4 = { lbl: "REG", val: clamp(ovr + randomInt(-4, 2)) };
-        s5 = { lbl: "DEF", val: clamp(ovr - randomInt(40, 52)) };
-        s6 = { lbl: "FÍS", val: clamp(ovr + randomInt(-3, 4)) };
-      } else if (pos === "Segundo Delantero") {
-        s1 = { lbl: "RIT", val: clamp(ovr + randomInt(-2, 4)) };
-        s2 = { lbl: "TIR", val: clamp(ovr + randomInt(-1, 3)) };
-        s3 = { lbl: "PAS", val: clamp(ovr + randomInt(-3, 2)) };
-        s4 = { lbl: "REG", val: clamp(ovr + randomInt(0, 4)) };
-        s5 = { lbl: "DEF", val: clamp(ovr - randomInt(38, 48)) };
-        s6 = { lbl: "FÍS", val: clamp(ovr - randomInt(8, 16)) };
-      } else if (pos.includes("Extremo")) {
-        s1 = { lbl: "RIT", val: clamp(ovr + randomInt(1, 5)) };
-        s2 = { lbl: "TIR", val: clamp(ovr + randomInt(-3, 2)) };
-        s3 = { lbl: "PAS", val: clamp(ovr + randomInt(-3, 2)) };
-        s4 = { lbl: "REG", val: clamp(ovr + randomInt(1, 5)) };
-        s5 = { lbl: "DEF", val: clamp(ovr - randomInt(42, 54)) };
-        s6 = { lbl: "FÍS", val: clamp(ovr - randomInt(14, 24)) };
-      } else if (pos === "Mediapunta") {
-        s1 = { lbl: "RIT", val: clamp(ovr + randomInt(-4, 2)) };
-        s2 = { lbl: "TIR", val: clamp(ovr + randomInt(-2, 2)) };
-        s3 = { lbl: "PAS", val: clamp(ovr + randomInt(1, 5)) };
-        s4 = { lbl: "REG", val: clamp(ovr + randomInt(1, 4)) };
-        s5 = { lbl: "DEF", val: clamp(ovr - randomInt(30, 42)) };
-        s6 = { lbl: "FÍS", val: clamp(ovr - randomInt(14, 22)) };
-      } else if (pos === "Centrocampista") {
-        s1 = { lbl: "RIT", val: clamp(ovr - randomInt(5, 12)) };
-        s2 = { lbl: "TIR", val: clamp(ovr - randomInt(4, 10)) };
-        s3 = { lbl: "PAS", val: clamp(ovr + randomInt(1, 5)) };
-        s4 = { lbl: "REG", val: clamp(ovr + randomInt(-1, 3)) };
-        s5 = { lbl: "DEF", val: clamp(ovr - randomInt(4, 12)) };
-        s6 = { lbl: "FÍS", val: clamp(ovr - randomInt(2, 8)) };
-      } else if (pos === "Pivote Defensivo") {
-        s1 = { lbl: "RIT", val: clamp(ovr - randomInt(10, 18)) };
-        s2 = { lbl: "TIR", val: clamp(ovr - randomInt(12, 22)) };
-        s3 = { lbl: "PAS", val: clamp(ovr + randomInt(-2, 3)) };
-        s4 = { lbl: "REG", val: clamp(ovr - randomInt(5, 12)) };
-        s5 = { lbl: "DEF", val: clamp(ovr + randomInt(1, 4)) };
-        s6 = { lbl: "FÍS", val: clamp(ovr + randomInt(1, 5)) };
-      } else if (pos.includes("Carrilero") || pos.includes("Lateral")) {
-        s1 = { lbl: "RIT", val: clamp(ovr + randomInt(0, 5)) };
-        s2 = { lbl: "TIR", val: clamp(ovr - randomInt(16, 26)) };
-        s3 = { lbl: "PAS", val: clamp(ovr + randomInt(-3, 2)) };
-        s4 = { lbl: "REG", val: clamp(ovr + randomInt(-2, 3)) };
-        s5 = { lbl: "DEF", val: clamp(ovr + randomInt(-2, 3)) };
-        s6 = { lbl: "FÍS", val: clamp(ovr + randomInt(-2, 3)) };
+        let est = ovr + randomInt(-2, 2);
+        let par = ovr + randomInt(-2, 2);
+        let saq = ovr + randomInt(-6, 1);
+        let ref = ovr + randomInt(-1, 3);
+        let vel = ovr - randomInt(25, 36);
+        let posGk = ovr + randomInt(-1, 2);
+
+        if (player.arquetipo.gkEstilo === "felino") {
+          ref += 5; est += 4; posGk -= 3;
+        } else if (player.arquetipo.gkEstilo === "sobrio") {
+          posGk += 5; par += 4; ref -= 3;
+        }
+
+        if (player.arquetipo.gkPies === "libero") {
+          saq += 7; vel += 6;
+        } else if (player.arquetipo.gkPies === "clasico") {
+          par += 2; saq -= 4;
+        }
+
+        if (player.arquetipo.gkArea === "aereo") {
+          est += 3; par += 3;
+        } else {
+          ref += 3;
+        }
+
+        if (player.pieHabil === "Zurdo") saq += 3;
+        if (player.pieHabil === "Ambidiestro") { saq += 4; posGk += 2; }
+
+        s1 = { lbl: "EST", val: clamp(est) };
+        s2 = { lbl: "PAR", val: clamp(par) };
+        s3 = { lbl: "SAQ", val: clamp(saq) };
+        s4 = { lbl: "REF", val: clamp(ref) };
+        s5 = { lbl: "VEL", val: clamp(vel) };
+        s6 = { lbl: "POS", val: clamp(posGk) };
       } else {
-        s1 = { lbl: "RIT", val: clamp(ovr - randomInt(8, 16)) };
-        s2 = { lbl: "TIR", val: clamp(ovr - randomInt(28, 38)) };
-        s3 = { lbl: "PAS", val: clamp(ovr - randomInt(12, 20)) };
-        s4 = { lbl: "REG", val: clamp(ovr - randomInt(14, 24)) };
-        s5 = { lbl: "DEF", val: clamp(ovr + randomInt(1, 5)) };
-        s6 = { lbl: "FÍS", val: clamp(ovr + randomInt(1, 5)) };
+        let rit = ovr, tir = ovr, pas = ovr, reg = ovr, def = ovr, fis = ovr;
+
+        if (pos === "Delantero Centro") {
+          rit -= 2; tir += 2; pas -= 12; reg -= 2; def -= 46; fis += 1;
+        } else if (pos === "Segundo Delantero") {
+          rit += 1; tir += 1; pas -= 2; reg += 2; def -= 42; fis -= 10;
+        } else if (pos.includes("Extremo")) {
+          rit += 3; tir -= 1; pas -= 2; reg += 3; def -= 48; fis -= 18;
+        } else if (pos === "Mediapunta") {
+          rit -= 2; tir += 0; pas += 3; reg += 3; def -= 36; fis -= 16;
+        } else if (pos === "Centrocampista") {
+          rit -= 8; tir -= 6; pas += 3; reg += 1; def -= 8; fis -= 5;
+        } else if (pos === "Pivote Defensivo") {
+          rit -= 14; tir -= 18; pas += 1; reg -= 8; def += 3; fis += 3;
+        } else if (pos.includes("Carrilero") || pos.includes("Lateral")) {
+          rit += 3; tir -= 20; pas -= 1; reg += 0; def += 0; fis += 0;
+        } else {
+          rit -= 12; tir -= 32; pas -= 16; reg -= 18; def += 3; fis += 3;
+        }
+
+        if (player.arquetipo.velVsTec === "velocista") {
+          rit += 8; reg -= 6; pas -= 5;
+        } else if (player.arquetipo.velVsTec === "tecnico") {
+          rit -= 9; reg += 6; pas += 6;
+        }
+
+        if (player.arquetipo.golVsEquipo === "goleador") {
+          tir += 6; def -= 6; pas -= 3;
+        } else if (player.arquetipo.golVsEquipo === "asociativo") {
+          tir -= 5; def += 7; pas += 5;
+        }
+
+        if (player.arquetipo.fisVsAgil === "potente") {
+          fis += 8; reg -= 4;
+        } else if (player.arquetipo.fisVsAgil === "agil") {
+          fis -= 7; reg += 5; rit += 2;
+        }
+
+        // Modificadores por pierna hábil
+        if (player.pieHabil === "Diestro") {
+          tir += 3; reg -= 2;
+        } else if (player.pieHabil === "Zurdo") {
+          pas += 4; reg += 3; tir -= 2;
+        } else if (player.pieHabil === "Ambidiestro") {
+          reg += 5; tir += 2; fis -= 3;
+        }
+
+        s1 = { lbl: "RIT", val: clamp(rit + randomInt(-1, 1)) };
+        s2 = { lbl: "TIR", val: clamp(tir + randomInt(-1, 1)) };
+        s3 = { lbl: "PAS", val: clamp(pas + randomInt(-1, 1)) };
+        s4 = { lbl: "REG", val: clamp(reg + randomInt(-1, 1)) };
+        s5 = { lbl: "DEF", val: clamp(def + randomInt(-1, 1)) };
+        s6 = { lbl: "FÍS", val: clamp(fis + randomInt(-1, 1)) };
       }
 
-      // Silueta SVG limpia de futbolista profesional
       const siluetaFutbolistaSVG = `
         <svg class="fut-silhouette-svg" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
           <defs>
@@ -1108,13 +1334,9 @@
               <stop offset="100%" style="stop-color:#1a1303;stop-opacity:1" />
             </linearGradient>
           </defs>
-          <!-- Cabeza -->
           <circle cx="60" cy="34" r="18" fill="url(#silGrad)" />
-          <!-- Cuello -->
           <rect x="52" y="50" width="16" height="12" fill="url(#silGrad)" />
-          <!-- Hombros y camiseta -->
           <path d="M22,112 C22,82 36,64 52,62 L68,62 C84,64 98,82 98,112 Z" fill="url(#silGrad)" />
-          <!-- Cuello de camiseta -->
           <path d="M48,62 Q60,74 72,62" fill="none" stroke="#f3e08f" stroke-width="2.5" />
         </svg>
       `;
@@ -1162,7 +1384,7 @@
       container.innerHTML = `
         <h1>⚽ FICHAS: CARRERA DE FÚTBOL</h1>
         <p style="text-align: center; color: var(--text-muted); margin-bottom: 20px;">De Promesa Juvenil a Leyenda del Deporte Rey</p>
-        <p>Vive una trayectoria realista con los nombres oficiales de cada competición en su idioma original, desgaste invisible acumulado, crónicas internacionales detalladas y tu propia carta Ultimate Team Prime al retirarte.</p>
+        <p>Define tu país, posición, pierna hábil y estilo de juego. Analiza tus estadísticas competición a competición (incluyendo EFL Cup en Inglaterra), vive crónicas internacionales coherentes con tus cifras y desbloquea tu carta Ultimate Team al retirarte.</p>
         <hr>
         <h3>Selecciona el Modo de Juego:</h3>
         <div class="lista-opciones">
@@ -1185,33 +1407,33 @@
     }
 
     function renderNacionalidad() {
-      const opciones = pickDistinct(paisesMundo, 3);
       container.innerHTML = `
         <h3>🌍 Paso 1: País de Nacimiento</h3>
-        <p>¿Bajo qué bandera darás tus primeros toques al balón?</p>
-        <div class="lista-opciones">
-          ${opciones.map(p => `
-            <button class="btn-opcion" onclick="elegirNacionalidad('${p}')">
-              ${banderasPaises[p] || ''} Nacer en <strong>${p}</strong>
-            </button>
-          `).join('')}
-        </div>
+        <p>Selecciona tu país entre todas las selecciones disponibles en el mundo:</p>
+        <select id="selectPais" class="select-pais">
+          ${paisesMundo.map(p => `<option value="${p}" ${p === 'España' ? 'selected' : ''}>${banderasPaises[p] || ''} ${p}</option>`).join('')}
+        </select>
+        <button class="btn-primario" onclick="confirmarNacionalidad()">Confirmar nacionalidad</button>
       `;
     }
 
-    function elegirNacionalidad(p) {
+    function confirmarNacionalidad() {
+      const p = document.getElementById("selectPais").value;
       player.nacionalidad = p;
       renderPosicion();
     }
 
     function renderPosicion() {
-      const opciones = pickDistinct(listaPosiciones, 3);
       container.innerHTML = `
         <h3>🏃 Paso 2: Posición en el Campo</h3>
         <p><strong>Nacionalidad:</strong> ${banderasPaises[player.nacionalidad] || ''} ${player.nacionalidad}</p>
-        <p>¿Cuál es tu rol natural sobre el terreno de juego?</p>
-        <div class="lista-opciones">
-          ${opciones.map(pos => `<button class="btn-opcion" onclick="elegirPosicion('${pos}')">Jugar de <strong>${pos}</strong> (${obtenerSiglasPosicion(pos)})</button>`).join('')}
+        <p>Elige tu posición exacta entre todas las demarcaciones tácticas:</p>
+        <div class="grid-posiciones">
+          ${listaPosiciones.map(pos => `
+            <button class="btn-opcion" onclick="elegirPosicion('${pos}')">
+              <strong>${obtenerSiglasPosicion(pos)}</strong> · ${pos}
+            </button>
+          `).join('')}
         </div>
       `;
     }
@@ -1221,14 +1443,25 @@
       renderPie();
     }
 
+    // PASO 3: PIERNA HÁBIL CON VENTAJAS Y DESVENTAJAS REALES
     function renderPie() {
       container.innerHTML = `
         <h3>👟 Paso 3: Perfil y Pierna Hábil</h3>
         <p><strong>Nacionalidad:</strong> ${banderasPaises[player.nacionalidad] || ''} ${player.nacionalidad} | <strong>Posición:</strong> ${player.posicion} (${obtenerSiglasPosicion(player.posicion)})</p>
+        <p>Tu pierna dominante define tu golpeo, regate y valor de mercado:</p>
         <div class="lista-opciones">
-          <button class="btn-opcion" onclick="elegirPie('Diestro')">Pierna derecha (Diestro)</button>
-          <button class="btn-opcion" onclick="elegirPie('Zurdo')">Pierna izquierda (Zurdo)</button>
-          <button class="btn-opcion" onclick="elegirPie('Ambidiestro')">Dominio de ambas piernas (Ambidiestro)</button>
+          <button class="btn-opcion" onclick="elegirPie('Diestro')">
+            🦶 <strong>Diestro (Pierna derecha):</strong><br>
+            <small style="color: #94a3b8;">Ventaja: Mayor potencia y precisión de disparo (+Goles, +TIR). Desventaja: Más predecible en el regate (-REG).</small>
+          </button>
+          <button class="btn-opcion" onclick="elegirPie('Zurdo')">
+            ✨ <strong>Zurdo (Pierna izquierda):</strong><br>
+            <small style="color: #94a3b8;">Ventaja: Guante en el pase con rosca, gran regate y +15% de valor de mercado por escasez. Desventaja: Menor disparo de potencia (-TIR).</small>
+          </button>
+          <button class="btn-opcion" onclick="elegirPie('Ambidiestro')">
+            ⚡ <strong>Ambidiestro (Dominio de ambas piernas):</strong><br>
+            <small style="color: #94a3b8;">Ventaja: Impredecible hacia ambos perfiles (+Regates, +REG, +10% valor). Desventaja: Mayor desgaste físico al entrenar ambos perfiles (-FÍS).</small>
+          </button>
         </div>
       `;
     }
@@ -1247,7 +1480,7 @@
         <input type="text" id="inputNombre" value="Álex Navarro">
         <label>Dorsal predilecto:</label>
         <input type="text" id="inputDorsal" value="${defDorsal}">
-        <button class="btn-primario" onclick="guardarDatos()">Firmar ficha y buscar academia</button>
+        <button class="btn-primario" onclick="guardarDatos()">Continuar al test de estilo de juego</button>
       `;
     }
 
@@ -1256,14 +1489,111 @@
       const d = parseInt(document.getElementById("inputDorsal").value.trim(), 10);
       if (n) player.nombre = n;
       if (!isNaN(d)) player.dorsal = d;
-      renderCantera();
+      renderTestArquetipo(1);
+    }
+
+    function renderTestArquetipo(paso) {
+      const esPortero = player.posicion === "Portero";
+
+      if (esPortero) {
+        if (paso === 1) {
+          container.innerHTML = `
+            <h3>🧬 Perfil Futbolístico (Pregunta 1 de 3)</h3>
+            <p>Define qué tipo de guardameta eres. Esto marcará tu rendimiento y tus estadísticas en tu Carta Ultimate Team:</p>
+            <div class="lista-opciones">
+              <button class="btn-opcion" onclick="responderArquetipo('gkEstilo', 'felino', 2)">
+                🐆 <strong>Portero felino y explosivo:</strong> Reflejos imposibles bajo palos y estiradas espectaculares (+Reflejos y Estirada).
+              </button>
+              <button class="btn-opcion" onclick="responderArquetipo('gkEstilo', 'sobrio', 2)">
+                🧊 <strong>Guardameta sobrio y posicional:</strong> Siempre bien colocado, bloca sin dar rechaces y envejece mejor (+Posicionamiento y Paradas).
+              </button>
+            </div>
+          `;
+        } else if (paso === 2) {
+          container.innerHTML = `
+            <h3>🧬 Perfil Futbolístico (Pregunta 2 de 3)</h3>
+            <p>¿Cómo te comportas cuando te ceden el balón atrás?</p>
+            <div class="lista-opciones">
+              <button class="btn-opcion" onclick="responderArquetipo('gkPies', 'libero', 3)">
+                🎯 <strong>Portero líbero moderno:</strong> Gran juego de pies, salida limpia en corto y rapidez para achicar espacios (+Saque y Velocidad).
+              </button>
+              <button class="btn-opcion" onclick="responderArquetipo('gkPies', 'clasico', 3)">
+                🧤 <strong>Portero clásico de área:</strong> Sin riesgos innecesarios con los pies, prioridad absoluta a la seguridad de manos (+Paradas).
+              </button>
+            </div>
+          `;
+        } else {
+          container.innerHTML = `
+            <h3>🧬 Perfil Futbolístico (Pregunta 3 de 3)</h3>
+            <p>¿Cuál es tu punto fuerte en las jugadas a balón parado?</p>
+            <div class="lista-opciones">
+              <button class="btn-opcion" onclick="responderArquetipo('gkArea', 'aereo', 4)">
+                🦅 <strong>Dominador del juego aéreo:</strong> Sales con autoridad a blocar centros y córners (+Estirada y Paradas).
+              </button>
+              <button class="btn-opcion" onclick="responderArquetipo('gkArea', 'palos', 4)">
+                🧱 <strong>Especialista en mano a mano:</strong> Imbatible en distancias cortas y penaltis (+Reflejos).
+              </button>
+            </div>
+          `;
+        }
+      } else {
+        if (paso === 1) {
+          container.innerHTML = `
+            <h3>🧬 Perfil Futbolístico (Pregunta 1 de 3)</h3>
+            <p>Define tu ADN en el campo. Tus respuestas afectarán toda tu carrera y los atributos de tu Carta Ultimate Team:</p>
+            <div class="lista-opciones">
+              <button class="btn-opcion" onclick="responderArquetipo('velVsTec', 'velocista', 2)">
+                ⚡ <strong>Velocista explosivo al espacio:</strong> Muy rápido en sprint pero con menos técnica refinada (+Ritmo, mayor desgaste muscular).
+              </button>
+              <button class="btn-opcion" onclick="responderArquetipo('velVsTec', 'tecnico', 2)">
+                🪄 <strong>Cerebral y muy técnico:</strong> Lento en carrera larga pero con un guante en el pie; envejece de maravilla (+Regate y Pase).
+              </button>
+            </div>
+          `;
+        } else if (paso === 2) {
+          container.innerHTML = `
+            <h3>🧬 Perfil Futbolístico (Pregunta 2 de 3)</h3>
+            <p>¿Cuál es tu mentalidad principal durante los 90 minutos?</p>
+            <div class="lista-opciones">
+              <button class="btn-opcion" onclick="responderArquetipo('golVsEquipo', 'goleador', 3)">
+                🎯 <strong>Instinto asesino de área:</strong> Siempre buscas el disparo y finalizar jugadas (+Tiro y mayor cifra goleadora).
+              </button>
+              <button class="btn-opcion" onclick="responderArquetipo('golVsEquipo', 'asociativo', 3)">
+                🤝 <strong>Jugador de equipo y sacrificio:</strong> Priorizas el pase clave, el repliegue y la presión (+Pase y Defensa, más asistencias).
+              </button>
+            </div>
+          `;
+        } else {
+          container.innerHTML = `
+            <h3>🧬 Perfil Futbolístico (Pregunta 3 de 3)</h3>
+            <p>¿Cómo es tu complexión física en los duelos individuales?</p>
+            <div class="lista-opciones">
+              <button class="btn-opcion" onclick="responderArquetipo('fisVsAgil', 'potente', 4)">
+                🦍 <strong>Portento físico y fuerza bruta:</strong> Imposible de derribar cuerpo a cuerpo (+Físico).
+              </button>
+              <button class="btn-opcion" onclick="responderArquetipo('fisVsAgil', 'agil', 4)">
+                🩰 <strong>Liviano, ágil y eléctrico:</strong> Centro de gravedad bajo y cambios de ritmo endiablados (+Regate y Ritmo).
+              </button>
+            </div>
+          `;
+        }
+      }
+    }
+
+    function responderArquetipo(clave, valor, siguientePaso) {
+      player.arquetipo[clave] = valor;
+      if (siguientePaso <= 3) {
+        renderTestArquetipo(siguientePaso);
+      } else {
+        renderCantera();
+      }
     }
 
     function renderCantera() {
       const opciones = pickDistinct(listaCanteras, 3);
       container.innerHTML = `
-        <h3>🏟 Paso 5: Academia de Formación</h3>
-        <p><strong>Futbolista:</strong> ${player.nombre} (#${player.dorsal}) | ${player.posicion}</p>
+        <h3>🏟 Paso 6: Academia de Formación</h3>
+        <p><strong>Futbolista:</strong> ${player.nombre} (#${player.dorsal}) | ${player.posicion} (${obtenerSiglasPosicion(player.posicion)})</p>
         <p>Tres academias formativas evalúan incorporarte con 17 años recién cumplidos:</p>
         <div class="lista-opciones">
           ${opciones.map(c => `<button class="btn-opcion" onclick="elegirCantera('${c}')">Formarte en la cantera de <strong>${c}</strong></button>`).join('')}
@@ -1327,6 +1657,22 @@
       const esClubEuropaLeague = clubesEuropaMedios.includes(player.club);
       const nombresTrofeosClub = obtenerTitulosRealesClub(player.club);
 
+      // Modificadores combinados de arquetipo y pierna hábil
+      let bonusGoles = (player.arquetipo.golVsEquipo === "goleador") ? 1.2 : ((player.arquetipo.golVsEquipo === "asociativo") ? 0.85 : 1.0);
+      let bonusAsis = (player.arquetipo.golVsEquipo === "asociativo" || player.arquetipo.velVsTec === "tecnico") ? 1.25 : 1.0;
+      let bonusRegates = 1.0;
+
+      if (player.pieHabil === "Diestro") {
+        bonusGoles *= 1.12;
+        bonusRegates *= 0.90;
+      } else if (player.pieHabil === "Zurdo") {
+        bonusAsis *= 1.18;
+        bonusGoles *= 0.94;
+      } else if (player.pieHabil === "Ambidiestro") {
+        bonusRegates *= 1.25;
+        bonusGoles *= 1.08;
+      }
+
       let subida = 0;
       let partidos = 0;
       let goles = 0;
@@ -1347,6 +1693,102 @@
 
       const numTemporadasEtapa = (player.modoJuego === 11) ? 2 : 1;
       let htmlHitoIndividual = "";
+
+      // Evaluar títulos por temporada natural del ciclo
+      for (let t = 0; t < numTemporadasEtapa; t++) {
+        let ganoUclEstaTemp = false;
+        let ganoUelEstaTemp = false;
+
+        if (suerte >= 82) {
+          if (esClubChampions) {
+            if (player.media >= 72 && randomInt(1, 100) <= 82) nuevosTitulos.push(nombresTrofeosClub.liga);
+            if (player.media >= 80 && randomInt(1, 100) <= 52) {
+              nuevosTitulos.push("UEFA Champions League");
+              ganoUclEstaTemp = true;
+            }
+          } else if (esClubEuropaLeague) {
+            if (player.media >= 75 && randomInt(1, 100) <= 58) nuevosTitulos.push(nombresTrofeosClub.liga);
+            if (player.media >= 76 && randomInt(1, 100) <= 54) {
+              nuevosTitulos.push("UEFA Europa League");
+              ganoUelEstaTemp = true;
+            }
+          } else {
+            if (player.media >= 79 && randomInt(1, 100) <= 32) nuevosTitulos.push(nombresTrofeosClub.liga);
+          }
+          if (randomInt(1, 100) <= 55) nuevosTitulos.push(nombresTrofeosClub.copa);
+          // Carabao Cup en Inglaterra (más probable para clubes top/medios)
+          if (nombresTrofeosClub.copaSecundaria) {
+            const probCarabao = esClubChampions ? 48 : (esClubEuropaLeague ? 28 : 12);
+            if (randomInt(1, 100) <= probCarabao) nuevosTitulos.push(nombresTrofeosClub.copaSecundaria);
+          }
+        } else if (suerte >= 52) {
+          if (esClubChampions) {
+            if (player.media >= 74 && randomInt(1, 100) <= 62) nuevosTitulos.push(nombresTrofeosClub.liga);
+            if (player.media >= 82 && randomInt(1, 100) <= 34) {
+              nuevosTitulos.push("UEFA Champions League");
+              ganoUclEstaTemp = true;
+            }
+          } else if (esClubEuropaLeague) {
+            if (player.media >= 77 && randomInt(1, 100) <= 40) nuevosTitulos.push(nombresTrofeosClub.liga);
+            if (player.media >= 78 && randomInt(1, 100) <= 36) {
+              nuevosTitulos.push("UEFA Europa League");
+              ganoUelEstaTemp = true;
+            }
+          } else {
+            if (player.media >= 81 && randomInt(1, 100) <= 20) nuevosTitulos.push(nombresTrofeosClub.liga);
+          }
+          if (randomInt(1, 100) <= 40) nuevosTitulos.push(nombresTrofeosClub.copa);
+          if (nombresTrofeosClub.copaSecundaria) {
+            const probCarabao = esClubChampions ? 38 : (esClubEuropaLeague ? 20 : 8);
+            if (randomInt(1, 100) <= probCarabao) nuevosTitulos.push(nombresTrofeosClub.copaSecundaria);
+          }
+        } else if (suerte >= 26) {
+          if (esClubChampions) {
+            if (randomInt(1, 100) <= 40) nuevosTitulos.push(nombresTrofeosClub.liga);
+            if (randomInt(1, 100) <= 18) {
+              nuevosTitulos.push("UEFA Champions League");
+              ganoUclEstaTemp = true;
+            }
+          } else if (esClubEuropaLeague) {
+            if (randomInt(1, 100) <= 22) nuevosTitulos.push(nombresTrofeosClub.liga);
+            if (randomInt(1, 100) <= 15) {
+              nuevosTitulos.push("UEFA Europa League");
+              ganoUelEstaTemp = true;
+            }
+          }
+          if (randomInt(1, 100) <= 30) nuevosTitulos.push(nombresTrofeosClub.copa);
+          if (nombresTrofeosClub.copaSecundaria) {
+            const probCarabao = esClubChampions ? 25 : (esClubEuropaLeague ? 14 : 5);
+            if (randomInt(1, 100) <= probCarabao) nuevosTitulos.push(nombresTrofeosClub.copaSecundaria);
+          }
+        } else {
+          if (esClubChampions) {
+            if (randomInt(1, 100) <= 26) nuevosTitulos.push(nombresTrofeosClub.liga);
+            if (randomInt(1, 100) <= 10) {
+              nuevosTitulos.push("UEFA Champions League");
+              ganoUclEstaTemp = true;
+            }
+            if (randomInt(1, 100) <= 28) nuevosTitulos.push(nombresTrofeosClub.copa);
+          } else if (esClubEuropaLeague) {
+            if (randomInt(1, 100) <= 12) nuevosTitulos.push(nombresTrofeosClub.liga);
+            if (randomInt(1, 100) <= 8) {
+              nuevosTitulos.push("UEFA Europa League");
+              ganoUelEstaTemp = true;
+            }
+            if (randomInt(1, 100) <= 20) nuevosTitulos.push(nombresTrofeosClub.copa);
+          } else {
+            if (randomInt(1, 100) <= 10) nuevosTitulos.push(nombresTrofeosClub.copa);
+          }
+          if (nombresTrofeosClub.copaSecundaria) {
+            const probCarabao = esClubChampions ? 18 : (esClubEuropaLeague ? 9 : 3);
+            if (randomInt(1, 100) <= probCarabao) nuevosTitulos.push(nombresTrofeosClub.copaSecundaria);
+          }
+        }
+
+        if ((ganoUclEstaTemp || ganoUelEstaTemp) && randomInt(1, 100) <= 60) {
+          nuevosTitulos.push("UEFA Super Cup");
+        }
+      }
 
       if (suerte >= 82) {
         player.ultimaTemporadaBuena = true;
@@ -1387,68 +1829,41 @@
           pctParadas = randomInt(80, 88);
           golesEncajados = Math.round(randomInt(35, 50) * factorEscala);
         } else if (esDefensa) {
-          goles = Math.round(randomInt(2, 6) * factorEscala);
-          asistencias = Math.round(((player.posicion.includes("Lateral") || player.posicion.includes("Carrilero")) ? randomInt(10, 18) : randomInt(2, 6)) * factorEscala);
+          goles = Math.round(randomInt(2, 6) * factorEscala * bonusGoles);
+          asistencias = Math.round(((player.posicion.includes("Lateral") || player.posicion.includes("Carrilero")) ? randomInt(10, 18) : randomInt(2, 6)) * factorEscala * bonusAsis);
           porteriasCero = Math.round(randomInt(22, 32) * factorEscala);
           recuperaciones = Math.round(randomInt(180, 260) * factorEscala);
           pasesComp = Math.round(randomInt(1600, 2400) * factorEscala);
           precPase = randomInt(86, 93);
         } else if (player.posicion === "Pivote Defensivo") {
-          goles = Math.round(randomInt(3, 7) * factorEscala);
-          asistencias = Math.round(randomInt(6, 12) * factorEscala);
+          goles = Math.round(randomInt(3, 7) * factorEscala * bonusGoles);
+          asistencias = Math.round(randomInt(6, 12) * factorEscala * bonusAsis);
           recuperaciones = Math.round(randomInt(210, 290) * factorEscala);
           pasesComp = Math.round(randomInt(2400, 3200) * factorEscala);
           pasesClave = Math.round(randomInt(40, 70) * factorEscala);
           precPase = randomInt(89, 94);
         } else if (player.posicion === "Centrocampista") {
-          goles = Math.round(randomInt(9, 16) * factorEscala);
-          asistencias = Math.round(randomInt(14, 24) * factorEscala);
+          goles = Math.round(randomInt(9, 16) * factorEscala * bonusGoles);
+          asistencias = Math.round(randomInt(14, 24) * factorEscala * bonusAsis);
           pasesComp = Math.round(randomInt(2500, 3400) * factorEscala);
           pasesClave = Math.round(randomInt(80, 130) * factorEscala);
           precPase = randomInt(88, 93);
         } else if (player.posicion === "Mediapunta" || player.posicion === "Segundo Delantero") {
-          goles = Math.round(randomInt(16, 26) * factorEscala);
-          asistencias = Math.round(randomInt(18, 30) * factorEscala);
+          goles = Math.round(randomInt(16, 26) * factorEscala * bonusGoles);
+          asistencias = Math.round(randomInt(18, 30) * factorEscala * bonusAsis);
           pasesClave = Math.round(randomInt(110, 160) * factorEscala);
-          regates = Math.round(randomInt(90, 150) * factorEscala);
+          regates = Math.round(randomInt(90, 150) * factorEscala * bonusRegates);
           precPase = randomInt(84, 90);
         } else if (player.posicion.includes("Extremo")) {
-          goles = Math.round(randomInt(22, 34) * factorEscala);
-          asistencias = Math.round(randomInt(16, 26) * factorEscala);
-          regates = Math.round(randomInt(140, 210) * factorEscala);
+          goles = Math.round(randomInt(22, 34) * factorEscala * bonusGoles);
+          asistencias = Math.round(randomInt(16, 26) * factorEscala * bonusAsis);
+          regates = Math.round(randomInt(140, 210) * factorEscala * bonusRegates);
           pasesClave = Math.round(randomInt(70, 110) * factorEscala);
         } else {
-          goles = Math.round(randomInt(36, 52) * factorEscala);
-          asistencias = Math.round(randomInt(8, 16) * factorEscala);
-          regates = Math.round(randomInt(60, 110) * factorEscala);
+          goles = Math.round(randomInt(36, 52) * factorEscala * bonusGoles);
+          asistencias = Math.round(randomInt(8, 16) * factorEscala * bonusAsis);
+          regates = Math.round(randomInt(60, 110) * factorEscala * bonusRegates);
           pasesClave = Math.round(randomInt(40, 70) * factorEscala);
-        }
-
-        for (let t = 0; t < numTemporadasEtapa; t++) {
-          let ganoUclEstaTemp = false;
-          let ganoUelEstaTemp = false;
-
-          if (esClubChampions) {
-            if (player.media >= 72 && randomInt(1, 100) <= 82) nuevosTitulos.push(nombresTrofeosClub.liga);
-            if (player.media >= 80 && randomInt(1, 100) <= 52) {
-              nuevosTitulos.push("UEFA Champions League");
-              ganoUclEstaTemp = true;
-            }
-          } else if (esClubEuropaLeague) {
-            if (player.media >= 75 && randomInt(1, 100) <= 58) nuevosTitulos.push(nombresTrofeosClub.liga);
-            if (player.media >= 76 && randomInt(1, 100) <= 54) {
-              nuevosTitulos.push("UEFA Europa League");
-              ganoUelEstaTemp = true;
-            }
-          } else {
-            if (player.media >= 79 && randomInt(1, 100) <= 32) nuevosTitulos.push(nombresTrofeosClub.liga);
-          }
-
-          if (randomInt(1, 100) <= 55) nuevosTitulos.push(nombresTrofeosClub.copa);
-
-          if ((ganoUclEstaTemp || ganoUelEstaTemp) && randomInt(1, 100) <= 65) {
-            nuevosTitulos.push("UEFA Super Cup");
-          }
         }
 
       } else if (suerte >= 52) {
@@ -1482,68 +1897,41 @@
           pctParadas = randomInt(74, 80);
           golesEncajados = Math.round(randomInt(45, 65) * factorEscala);
         } else if (esDefensa) {
-          goles = Math.round(randomInt(1, 3) * factorEscala);
-          asistencias = Math.round(((player.posicion.includes("Lateral") || player.posicion.includes("Carrilero")) ? randomInt(5, 11) : randomInt(1, 3)) * factorEscala);
+          goles = Math.round(randomInt(1, 3) * factorEscala * bonusGoles);
+          asistencias = Math.round(((player.posicion.includes("Lateral") || player.posicion.includes("Carrilero")) ? randomInt(5, 11) : randomInt(1, 3)) * factorEscala * bonusAsis);
           porteriasCero = Math.round(randomInt(14, 22) * factorEscala);
           recuperaciones = Math.round(randomInt(130, 190) * factorEscala);
           pasesComp = Math.round(randomInt(1200, 1800) * factorEscala);
           precPase = randomInt(83, 89);
         } else if (player.posicion === "Pivote Defensivo") {
-          goles = Math.round(randomInt(1, 4) * factorEscala);
-          asistencias = Math.round(randomInt(3, 7) * factorEscala);
+          goles = Math.round(randomInt(1, 4) * factorEscala * bonusGoles);
+          asistencias = Math.round(randomInt(3, 7) * factorEscala * bonusAsis);
           recuperaciones = Math.round(randomInt(150, 220) * factorEscala);
           pasesComp = Math.round(randomInt(1800, 2400) * factorEscala);
           pasesClave = Math.round(randomInt(25, 45) * factorEscala);
           precPase = randomInt(86, 91);
         } else if (player.posicion === "Centrocampista") {
-          goles = Math.round(randomInt(5, 9) * factorEscala);
-          asistencias = Math.round(randomInt(8, 15) * factorEscala);
+          goles = Math.round(randomInt(5, 9) * factorEscala * bonusGoles);
+          asistencias = Math.round(randomInt(8, 15) * factorEscala * bonusAsis);
           pasesComp = Math.round(randomInt(1900, 2600) * factorEscala);
           pasesClave = Math.round(randomInt(50, 85) * factorEscala);
           precPase = randomInt(85, 90);
         } else if (player.posicion === "Mediapunta" || player.posicion === "Segundo Delantero") {
-          goles = Math.round(randomInt(10, 16) * factorEscala);
-          asistencias = Math.round(randomInt(10, 18) * factorEscala);
+          goles = Math.round(randomInt(10, 16) * factorEscala * bonusGoles);
+          asistencias = Math.round(randomInt(10, 18) * factorEscala * bonusAsis);
           pasesClave = Math.round(randomInt(65, 105) * factorEscala);
-          regates = Math.round(randomInt(60, 100) * factorEscala);
+          regates = Math.round(randomInt(60, 100) * factorEscala * bonusRegates);
           precPase = randomInt(81, 87);
         } else if (player.posicion.includes("Extremo")) {
-          goles = Math.round(randomInt(12, 20) * factorEscala);
-          asistencias = Math.round(randomInt(8, 14) * factorEscala);
-          regates = Math.round(randomInt(80, 130) * factorEscala);
+          goles = Math.round(randomInt(12, 20) * factorEscala * bonusGoles);
+          asistencias = Math.round(randomInt(8, 14) * factorEscala * bonusAsis);
+          regates = Math.round(randomInt(80, 130) * factorEscala * bonusRegates);
           pasesClave = Math.round(randomInt(40, 70) * factorEscala);
         } else {
-          goles = Math.round(randomInt(20, 32) * factorEscala);
-          asistencias = Math.round(randomInt(4, 9) * factorEscala);
-          regates = Math.round(randomInt(35, 70) * factorEscala);
+          goles = Math.round(randomInt(20, 32) * factorEscala * bonusGoles);
+          asistencias = Math.round(randomInt(4, 9) * factorEscala * bonusAsis);
+          regates = Math.round(randomInt(35, 70) * factorEscala * bonusRegates);
           pasesClave = Math.round(randomInt(25, 45) * factorEscala);
-        }
-
-        for (let t = 0; t < numTemporadasEtapa; t++) {
-          let ganoUclEstaTemp = false;
-          let ganoUelEstaTemp = false;
-
-          if (esClubChampions) {
-            if (player.media >= 74 && randomInt(1, 100) <= 62) nuevosTitulos.push(nombresTrofeosClub.liga);
-            if (player.media >= 82 && randomInt(1, 100) <= 34) {
-              nuevosTitulos.push("UEFA Champions League");
-              ganoUclEstaTemp = true;
-            }
-          } else if (esClubEuropaLeague) {
-            if (player.media >= 77 && randomInt(1, 100) <= 40) nuevosTitulos.push(nombresTrofeosClub.liga);
-            if (player.media >= 78 && randomInt(1, 100) <= 36) {
-              nuevosTitulos.push("UEFA Europa League");
-              ganoUelEstaTemp = true;
-            }
-          } else {
-            if (player.media >= 81 && randomInt(1, 100) <= 20) nuevosTitulos.push(nombresTrofeosClub.liga);
-          }
-
-          if (randomInt(1, 100) <= 40) nuevosTitulos.push(nombresTrofeosClub.copa);
-
-          if ((ganoUclEstaTemp || ganoUelEstaTemp) && randomInt(1, 100) <= 55) {
-            nuevosTitulos.push("UEFA Super Cup");
-          }
         }
 
       } else if (suerte >= 26) {
@@ -1605,31 +1993,6 @@
           pasesClave = Math.round(randomInt(15, 25) * factorEscala);
         }
 
-        for (let t = 0; t < numTemporadasEtapa; t++) {
-          let ganoUclEstaTemp = false;
-          let ganoUelEstaTemp = false;
-
-          if (esClubChampions) {
-            if (randomInt(1, 100) <= 40) nuevosTitulos.push(nombresTrofeosClub.liga);
-            if (randomInt(1, 100) <= 18) {
-              nuevosTitulos.push("UEFA Champions League");
-              ganoUclEstaTemp = true;
-            }
-          } else if (esClubEuropaLeague) {
-            if (randomInt(1, 100) <= 22) nuevosTitulos.push(nombresTrofeosClub.liga);
-            if (randomInt(1, 100) <= 15) {
-              nuevosTitulos.push("UEFA Europa League");
-              ganoUelEstaTemp = true;
-            }
-          }
-
-          if (randomInt(1, 100) <= 30) nuevosTitulos.push(nombresTrofeosClub.copa);
-
-          if ((ganoUclEstaTemp || ganoUelEstaTemp) && randomInt(1, 100) <= 50) {
-            nuevosTitulos.push("UEFA Super Cup");
-          }
-        }
-
       } else {
         player.ultimaTemporadaBuena = false;
         if (player.edad >= 34) {
@@ -1686,34 +2049,10 @@
           regates = Math.round(randomInt(8, 18) * factorEscala);
           pasesClave = Math.round(randomInt(4, 10) * factorEscala);
         }
-
-        for (let t = 0; t < numTemporadasEtapa; t++) {
-          let ganoUclEstaTemp = false;
-          let ganoUelEstaTemp = false;
-
-          if (esClubChampions) {
-            if (randomInt(1, 100) <= 26) nuevosTitulos.push(nombresTrofeosClub.liga);
-            if (randomInt(1, 100) <= 10) {
-              nuevosTitulos.push("UEFA Champions League");
-              ganoUclEstaTemp = true;
-            }
-            if (randomInt(1, 100) <= 28) nuevosTitulos.push(nombresTrofeosClub.copa);
-          } else if (esClubEuropaLeague) {
-            if (randomInt(1, 100) <= 12) nuevosTitulos.push(nombresTrofeosClub.liga);
-            if (randomInt(1, 100) <= 8) {
-              nuevosTitulos.push("UEFA Europa League");
-              ganoUelEstaTemp = true;
-            }
-            if (randomInt(1, 100) <= 20) nuevosTitulos.push(nombresTrofeosClub.copa);
-          } else {
-            if (randomInt(1, 100) <= 10) nuevosTitulos.push(nombresTrofeosClub.copa);
-          }
-
-          if ((ganoUclEstaTemp || ganoUelEstaTemp) && randomInt(1, 100) <= 45) {
-            nuevosTitulos.push("UEFA Super Cup");
-          }
-        }
       }
+
+      // Notificación de Resumen del Año Natural
+      const htmlResumenAnual = generarResumenAnualContextual(suerte, nuevosTitulos, esAtacante, esMedio, esDefensa, esPortero);
 
       // Salud Mental
       let deltaMoral = 0;
@@ -1778,8 +2117,12 @@
       // Estado Físico y Precio Invisible
       let deltaFisico = 0;
       let motivoFisico = "";
+      player.tipoUltimaLesion = "";
 
-      let riesgoLesion = 15 + (player.desgasteFisicoAcumulado * 6) + (player.historialLesiones * 7);
+      let riesgoLesion = 14 + (player.desgasteFisicoAcumulado * 6) + (player.historialLesiones * 7);
+      if (player.arquetipo.velVsTec === "velocista") riesgoLesion += 8;
+      if (player.arquetipo.velVsTec === "tecnico") riesgoLesion -= 5;
+      if (player.pieHabil === "Ambidiestro") riesgoLesion += 4;
       if (player.tieneDietaEstricta) riesgoLesion -= 15;
       if (player.retiradoSeleccion) riesgoLesion -= 10;
       if (player.edad >= 32) riesgoLesion += 12;
@@ -1792,9 +2135,11 @@
         const esGrave = (player.seHaOperado || player.historialLesiones >= 3) && !player.tieneDietaEstricta && randomInt(1, 100) <= 45;
         if (esGrave) {
           deltaFisico = -2;
-          motivoFisico = `🚨 <strong>LESIÓN ARTICULAR / MUSCULAR GRAVE:</strong> El peaje invisible de acumular temporadas al máximo nivel pasa factura. Sufriste una rotura de gravedad agravada por tu historial médico (-2 de media).`;
+          player.tipoUltimaLesion = "grave";
+          motivoFisico = `🚨 <strong>LESIÓN ARTICULAR / LIGAMENTOSA GRAVE:</strong> El peaje invisible de acumular temporadas al máximo nivel pasa factura. Sufriste una rotura de gravedad agravada por tu historial médico (-2 de media).`;
         } else {
           deltaFisico = -1;
+          player.tipoUltimaLesion = "muscular";
           motivoFisico = `🩹 <strong>SOBRECARGA Y ROTURA FIBRILAR:</strong> La acumulación de minutos a máxima intensidad provoca una lesión muscular que te deja varias semanas en el dique seco (-1 de media).`;
         }
       } else if (suerte >= 65 && randomInt(1, 100) <= 55) {
@@ -1855,102 +2200,12 @@
           <div class="cartel-titular">${textoNivel}</div>
           <div class="cartel-cuerpo">Rendimiento e impacto directo en el juego del equipo en este período.</div>
           <div class="cartel-stats">
-            📊 <strong>Partidos oficiales:</strong> ${partidos}<br>
+            📊 <strong>Partidos oficiales de club:</strong> ${partidos}<br>
             📈 <strong>Estadísticas clave:</strong><br>${metricasEspecificas}<br>
             ⭐ <strong>Evolución deportiva:</strong> ${subida >= 0 ? '+' : ''}${subida} de media
           </div>
         </div>
       `;
-
-      let htmlNoticiaPrensa = "";
-      const azarNoticia = randomInt(1, 100);
-      if (azarNoticia <= 48) {
-        const catalogo = [];
-
-        if (esAtacante) {
-          catalogo.push({
-            titular: "❌ ¡FALLO A PUERTA VACÍA EN EL 92' SIN PORTERO!",
-            bajada: "Remataste alto con la portería descubierta tras un rebote milagroso. El empate condena al equipo y el vídeo se vuelve meme mundial.",
-            opcionA: { txt: "Pedir disculpas al cuerpo técnico y prometer entrenar definición extra", delta: 0, msg: "El vestuario valora tu madurez para asumir el error." },
-            opcionB: { txt: "Culpar al bote irregular del césped ante los micrófonos", delta: -1, msg: "La prensa te tacha de victimista y pierdes -1 de media." }
-          });
-          catalogo.push({
-            titular: "⚡ ¡PÓKER ANTHOLÓGICO: 4 GOLES EN 20 MINUTOS!",
-            bajada: "Entraste en trance goleador destrozando a una de las mejores defensas de Europa en una primera parte de videojuego.",
-            opcionA: { txt: "Dedicarle los goles a los asistentes de la plantilla", delta: 1, msg: "Tu generosidad como líder te hace subir +1 de media." },
-            opcionB: { txt: "Exigir a la directiva una mejora de contrato inmediata tras la exhibición", delta: 0, msg: "La directiva toma nota de tus exigencias con cautela." }
-          });
-        }
-
-        if (esMedio) {
-          catalogo.push({
-            titular: "🎯 ¡GOLAZO HISTÓRICO DESDE EL MEDIOCAMPO (60 METROS)!",
-            bajada: "Viste adelantado al guardameta rival y soltaste un zapatazo teledirigido desde tu propio círculo central que se coló por la escuadra.",
-            opcionA: { txt: "Mantener la compostura y destacar la visión colectiva", delta: 1, msg: "Elogios unánimes de la prensa mundial: +1 de media." },
-            opcionB: { txt: "Reclamar el premio Puskás de la FIFA en redes sociales", delta: 0, msg: "El gol da la vuelta al mundo sin alterar tu estatus." }
-          });
-        }
-
-        if (esDefensa) {
-          catalogo.push({
-            titular: "🧱 ¡DESPEJE MILAGROSO DE CHILENA SOBRE LA LÍNEA DE GOL!",
-            bajada: "El portero estaba batido y sacaste una pelota imposible en el descuento con la puntera de la bota que valió el pase a la final.",
-            opcionA: { txt: "Felicitar la solidez y el esfuerzo de toda la línea defensiva", delta: 1, msg: "Reconocimiento como baluarte defensivo: +1 de media." },
-            opcionB: { txt: "Exigir la titularidad indiscutible al entrenador", delta: 0, msg: "El míster valora tu salvada pero te pide constancia." }
-          });
-        }
-
-        if (esPortero) {
-          catalogo.push({
-            titular: "🧤 ¡DOBLE PARADA IMPOSIBLE EN EL MINUTO 95!",
-            bajada: "Mano a mano sacado con la cara y tapón felino al rechazo. El estadio entero se puso en pie para ovacionarte.",
-            opcionA: { txt: "Destacar la casta defensiva de los centrales", delta: 1, msg: "Consagrado como un muro infranqueable: +1 de media." },
-            opcionB: { txt: "Reclamar el premio The Best al mejor guardameta", delta: 0, msg: "Tus paradas copan las portadas mundiales." }
-          });
-        }
-
-        catalogo.push({
-          titular: "🏎️ ¡IMPLICADO EN UN ACCIDENTE DE TRÁFICO A LAS 4:00 AM!",
-          bajada: "Tu deportivo sufrió un golpe contra una rotonda en vísperas de un partido de liga. Los medios del corazón abren sus portadas.",
-          opcionA: { txt: "Contratar a un bufete legal de élite y guardar silencio absoluto", delta: 0, msg: "El incidente se resuelve en los despachos sin afectar tu juego." },
-          opcionB: { txt: "Enfrentarte a los reporteros gráficos acusándoles de persecución", delta: -1, msg: "La polémica daña tu imagen y pierdes -1 de media." }
-        });
-
-        const not = pickRandom(catalogo);
-        htmlNoticiaPrensa = `
-          <div class="cartel-noticia">
-            <span class="badge-prensa">📰 PORTADA DE PRENSA Y VIRAL</span>
-            <div style="font-weight: 800; font-size: 1.1rem; color: #f43f5e; margin-bottom: 6px;">${not.titular}</div>
-            <div style="font-size: 0.95rem; line-height: 1.5; color: #e5e7eb; margin-bottom: 12px;">${not.bajada}</div>
-            <div style="font-size: 0.88rem; color: #cbd5e1; margin-bottom: 8px;"><strong>¿Cómo respondes ante los medios y el club?</strong></div>
-            <div class="lista-opciones">
-              <button class="btn-opcion" onclick="responderNoticiaPrensa(${not.opcionA.delta}, '${not.opcionA.msg}')">
-                🗣️ ${not.opcionA.txt}
-              </button>
-              <button class="btn-opcion" onclick="responderNoticiaPrensa(${not.opcionB.delta}, '${not.opcionB.msg}')">
-                💥 ${not.opcionB.txt}
-              </button>
-            </div>
-          </div>
-        `;
-      }
-
-      let htmlMomento = "";
-      const umbralGol = (player.modoJuego === 22) ? 8 : 16;
-      const azarMomento = randomInt(1, 100);
-      if (esAtacante && goles >= umbralGol && azarMomento <= 25) {
-        htmlMomento = `
-          <div style="background: rgba(245, 158, 11, 0.15); border-left: 4px solid #f59e0b; padding: 10px 14px; margin: 12px 0; border-radius: 6px;">
-            🔥 <strong>¡NOCHE HISTÓRICA EN EL DERBI!</strong> Clavaste un triplete antológico contra tu eterno rival en el descuento.
-          </div>
-        `;
-      } else if (!esAtacante && porteriasCero >= Math.round(14 * factorEscala) && azarMomento <= 25) {
-        htmlMomento = `
-          <div style="background: rgba(56, 189, 248, 0.15); border-left: 4px solid #38bdf8; padding: 10px 14px; margin: 12px 0; border-radius: 6px;">
-            🧱 <strong>¡SALVADA MILAGROSA EN EL 93'!</strong> Despejaste un balón sobre la línea de gol que valió una clasificación agónica.
-          </div>
-        `;
-      }
 
       let htmlTitulos = "";
       if (nuevosTitulos.length > 0) {
@@ -1974,9 +2229,11 @@
         htmlTitulos = `<p><em>Este ciclo finaliza sin títulos oficiales en las vitrinas de ${player.club}.</em></p>`;
       }
 
+      // SELECCIÓN NACIONAL Y CRÓNICA EXACTA
       const tInfo = obtenerTierPais(player.nacionalidad);
       const nombreContinental = obtenerNombreTorneoContinental(player.nacionalidad);
       let htmlSeleccion = "";
+      let statsSelDesglose = { pj: 0, g: 0, a: 0, pc: 0 };
 
       const esAnioMundial = (player.edad % 4 === 1);
       const esAnioContinental = (player.edad % 4 === 3);
@@ -1990,8 +2247,6 @@
       if (player.retiradoSeleccion) {
         htmlSeleccion = `<p style="color: #94a3b8;"><em>Te encuentras retirado de la Selección de ${player.nacionalidad} para concentrar tu físico exclusivamente en tu club.</em></p>`;
       } else if (player.media >= tInfo.minMediaSel && suerte >= 28) {
-        let htmlCronicaTorneo = "";
-
         if (esAnioContinental) {
           const ganoContinental = (player.media >= tInfo.reqCont && randomInt(1, 100) <= probContAjustada);
           if (ganoContinental) {
@@ -1999,7 +2254,9 @@
             player.continentalesGanados += 1;
             player.listaTitulos.push(`🏆 ${nombreContinental} (${player.nacionalidad})`);
           }
-          htmlCronicaTorneo = generarCronicaTorneoSeleccion(nombreContinental, ganoContinental, esAtacante, esMedio, esDefensa, esPortero);
+          const resTorneo = generarCronicaTorneoSeleccion(nombreContinental, ganoContinental, esAtacante, esMedio, esDefensa, esPortero);
+          htmlSeleccion = resTorneo.html;
+          statsSelDesglose = resTorneo.stats;
         } else if (esAnioMundial) {
           const ganoMundial = (player.media >= tInfo.reqMun && randomInt(1, 100) <= probMunAjustada);
           if (ganoMundial) {
@@ -2007,26 +2264,124 @@
             player.mundialesGanados += 1;
             player.listaTitulos.push(`🌍 FIFA World Cup (${player.nacionalidad})`);
           }
-          htmlCronicaTorneo = generarCronicaTorneoSeleccion("FIFA World Cup", ganoMundial, esAtacante, esMedio, esDefensa, esPortero);
+          const resTorneo = generarCronicaTorneoSeleccion("FIFA World Cup", ganoMundial, esAtacante, esMedio, esDefensa, esPortero);
+          htmlSeleccion = resTorneo.html;
+          statsSelDesglose = resTorneo.stats;
         } else {
           const partSel = Math.round(randomInt(4, 8) * factorEscala) || 2;
           const golSel = esAtacante ? randomInt(1, 3) : (esMedio ? randomInt(0, 1) : 0);
           const asisSel = (esAtacante || esMedio) ? randomInt(0, 2) : 0;
+          const pcSel = (esPortero || esDefensa) ? Math.floor(partSel / 2) : 0;
           player.partidosSeleccion += partSel;
           player.golesSeleccion += golSel;
           player.asistenciasSeleccion += asisSel;
+          statsSelDesglose = { pj: partSel, g: golSel, a: asisSel, pc: pcSel };
 
-          htmlCronicaTorneo = `
+          htmlSeleccion = `
             <div class="seleccion-box">
               🔵 <strong>Fase Clasificatoria con ${player.nacionalidad}:</strong> Disputaste ${partSel} encuentros internacionales (${golSel} goles, ${asisSel} asistencias).
             </div>
           `;
         }
-
-        htmlSeleccion = htmlCronicaTorneo;
       } else {
         htmlSeleccion = `<p><em>No fuiste convocado con ${player.nacionalidad} durante este período.</em></p>`;
       }
+
+      // CONSTRUIR TABLA DESGLOSADA POR COMPETICIÓN
+      const tieneCarabao = Boolean(nombresTrofeosClub.copaSecundaria);
+      const nombreEuropa = esClubChampions ? "UEFA Champions League" : (esClubEuropaLeague ? "UEFA Europa League" : "Copa Nacional / Europea");
+
+      // Reparto proporcional realista de partidos, goles, asistencias y porterías a cero
+      const pjLiga = Math.round(partidos * 0.62);
+      const pjEuropa = (esClubChampions || esClubEuropaLeague) ? Math.round(partidos * 0.22) : 0;
+      const pjCarabao = tieneCarabao ? Math.max(1, Math.round(partidos * 0.07)) : 0;
+      const pjCopa = Math.max(1, partidos - pjLiga - pjEuropa - pjCarabao);
+
+      const gLiga = Math.round(goles * 0.65);
+      const gEuropa = (pjEuropa > 0) ? Math.round(goles * 0.22) : 0;
+      const gCarabao = tieneCarabao ? Math.floor((goles - gLiga - gEuropa) * 0.4) : 0;
+      const gCopa = Math.max(0, goles - gLiga - gEuropa - gCarabao);
+
+      const aLiga = Math.round(asistencias * 0.65);
+      const aEuropa = (pjEuropa > 0) ? Math.round(asistencias * 0.22) : 0;
+      const aCarabao = tieneCarabao ? Math.floor((asistencias - aLiga - aEuropa) * 0.4) : 0;
+      const aCopa = Math.max(0, asistencias - aLiga - aEuropa - aCarabao);
+
+      const pcLiga = Math.round(porteriasCero * 0.65);
+      const pcEuropa = (pjEuropa > 0) ? Math.round(porteriasCero * 0.20) : 0;
+      const pcCarabao = tieneCarabao ? Math.floor((porteriasCero - pcLiga - pcEuropa) * 0.4) : 0;
+      const pcCopa = Math.max(0, porteriasCero - pcLiga - pcEuropa - pcCarabao);
+
+      const totPjTabla = partidos + statsSelDesglose.pj;
+      const totGTabla = goles + statsSelDesglose.g;
+      const totATabla = asistencias + statsSelDesglose.a;
+      const totPcTabla = porteriasCero + statsSelDesglose.pc;
+
+      const htmlTablaCompeticiones = `
+        <div class="tabla-stats-wrapper">
+          <table class="tabla-stats">
+            <thead>
+              <tr>
+                <th>Competición</th>
+                <th>PJ</th>
+                <th>Goles</th>
+                <th>Asist.</th>
+                ${(esPortero || esDefensa) ? '<th>P. Cero</th>' : ''}
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>🏆 ${nombresTrofeosClub.liga}</td>
+                <td>${pjLiga}</td>
+                <td>${gLiga}</td>
+                <td>${aLiga}</td>
+                ${(esPortero || esDefensa) ? `<td>${pcLiga}</td>` : ''}
+              </tr>
+              <tr>
+                <td>🥇 ${nombresTrofeosClub.copa}</td>
+                <td>${pjCopa}</td>
+                <td>${gCopa}</td>
+                <td>${aCopa}</td>
+                ${(esPortero || esDefensa) ? `<td>${pcCopa}</td>` : ''}
+              </tr>
+              ${tieneCarabao ? `
+                <tr>
+                  <td>🏅 ${nombresTrofeosClub.copaSecundaria}</td>
+                  <td>${pjCarabao}</td>
+                  <td>${gCarabao}</td>
+                  <td>${aCarabao}</td>
+                  ${(esPortero || esDefensa) ? `<td>${pcCarabao}</td>` : ''}
+                </tr>
+              ` : ''}
+              ${pjEuropa > 0 ? `
+                <tr>
+                  <td>🌟 ${nombreEuropa}</td>
+                  <td>${pjEuropa}</td>
+                  <td>${gEuropa}</td>
+                  <td>${aEuropa}</td>
+                  ${(esPortero || esDefensa) ? `<td>${pcEuropa}</td>` : ''}
+                </tr>
+              ` : ''}
+              ${statsSelDesglose.pj > 0 ? `
+                <tr>
+                  <td>🌍 ${player.nacionalidad} (Selección)</td>
+                  <td>${statsSelDesglose.pj}</td>
+                  <td>${statsSelDesglose.g}</td>
+                  <td>${statsSelDesglose.a}</td>
+                  ${(esPortero || esDefensa) ? `<td>${statsSelDesglose.pc}</td>` : ''}
+                </tr>
+              ` : ''}
+              <tr class="fila-total">
+                <td>TOTAL TEMPORADA / CICLO</td>
+                <td>${totPjTabla}</td>
+                <td>${totGTabla}</td>
+                <td>${totATabla}</td>
+                ${(esPortero || esDefensa) ? `<td>${totPcTabla}</td>` : ''}
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      `;
 
       let htmlPremios = "";
       let ganoBalonOro = false;
@@ -2110,7 +2465,7 @@
           <div class="badge-etapa">${nombreEtapa}</div>
           <h2>Ficha ${player.numeroFicha} · ${player.nombre} (#${player.dorsal})</h2>
           <div style="font-size: 0.95rem; opacity: 0.95; margin-bottom: 6px;">
-            <strong>Edad:</strong> ${player.edad} años | <strong>Posición:</strong> ${player.posicion} (${obtenerSiglasPosicion(player.posicion)}) | <strong>Club:</strong> ${player.club} | <strong>Media:</strong> ${player.media} / 99
+            <strong>Edad:</strong> ${player.edad} años | <strong>Posición:</strong> ${player.posicion} (${obtenerSiglasPosicion(player.posicion)}) | <strong>Pie:</strong> ${player.pieHabil} | <strong>Club:</strong> ${player.club} | <strong>Media:</strong> ${player.media} / 99
           </div>
           <div class="finanzas-bar">
             <span>🏷️ <strong>Valor de Mercado:</strong> €${player.valorMercado}M</span>
@@ -2123,11 +2478,14 @@
         </div>
 
         ${htmlRendimiento}
+        ${htmlResumenAnual}
         ${htmlHitoIndividual}
-        ${htmlNoticiaPrensa}
         ${htmlSaludMental}
         ${htmlEstadoFisico}
-        ${htmlMomento}
+
+        <hr>
+        <h3>📊 Desglose de Estadísticas por Competición</h3>
+        ${htmlTablaCompeticiones}
 
         <hr>
         <h3>🏆 Palmarés de Club en este ciclo</h3>
@@ -2147,82 +2505,83 @@
       `;
     }
 
-    function responderNoticiaPrensa(deltaMedia, msg) {
-      if (deltaMedia !== 0) aplicarDeltaMedia(deltaMedia);
-      alert(msg);
-      const bloque = document.querySelector(".cartel-noticia");
-      if (bloque) {
-        bloque.innerHTML = `<span class="badge-prensa">📰 PRENSA Y DECLARACIONES</span><br><small style="color: #4ade80;"><strong>Respuesta procesada:</strong> ${msg}</small>`;
-      }
-    }
-
     function renderDespacho() {
       let htmlOpciones = "";
 
-      const azarForzado = randomInt(1, 100);
-      if (azarForzado <= 6 && player.numeroFicha > 1) {
-        if (!player.retiradoSeleccion && player.edad >= 27 && azarForzado <= 3) {
-          player.retiradoSeleccion = true;
-          container.innerHTML = `
-            <h3>💼 Despacho y Resoluciones Ineludibles</h3>
-            <div class="cartel-forzado">
-              🚨 <strong>COMUNICADO OFICIAL DE LA FEDERACIÓN: EXCLUSIÓN DEFINITIVA</strong><br>
-              Tras una demoledora campaña mediática y un informe médico que desaconseja viajes transoceánicos, la Federación de <strong>${player.nacionalidad}</strong> anuncia que <strong>no volverás a ser convocado jamás</strong>.<br><br>
-              Quedas retirado obligatoriamente del combinado nacional sin apelación posible.
+      if (player.puestoEnVentaPorMister) {
+        player.puestoEnVentaPorMister = false;
+        const compradorA = pickRandomExcept(clubesEuropaMedios, player.club);
+        const compradorB = pickRandomExcept(clubesEuropaBajos, player.club);
+        const detA = generarDetalleContrato(compradorA);
+        const detB = generarDetalleContrato(compradorB);
+
+        container.innerHTML = `
+          <h3>💼 Despacho: Mercado de Salida</h3>
+          <div class="cartel-forzado">
+            🚪 <strong>MERCADO DE VERANO: EL ENTRENADOR BUSCA VENDERTE</strong><br>
+            Tras lo ocurrido en la temporada pasada en el <strong>${player.club}</strong>, el cuerpo técnico te ha comunicado que no contarás con minutos y te ha colocado el cartel de transferible. Tienes dos ofertas formales para salir:
+          </div>
+          <div class="oferta-card">
+            <div class="oferta-header">🏛️ Oferta de ${detA.club}</div>
+            <div class="oferta-detalles">
+              • <strong>Duración:</strong> ${detA.duracion} temporada(s)<br>
+              • <strong>Sueldo:</strong> €${detA.sueldo}M/año | <strong>Rol:</strong> ${detA.rol}
             </div>
-            <button class="btn-primario" onclick="ejecutarDecision({})">Asumir la resolución y centrarse en el club</button>
-          `;
-          return;
-        } else {
-          const nuevoDestinoForzado = pickRandomExcept(clubesEuropaBajos.concat(clubesEuropaMedios), player.club);
-          const clubAnterior = player.club;
-          player.club = nuevoDestinoForzado;
-          container.innerHTML = `
-            <h3>💼 Despacho y Resoluciones Ineludibles</h3>
-            <div class="cartel-forzado">
-              ⚡ <strong>RUPTURA TOTAL: TRASPASO FORZOSO E INMEDIATO</strong><br>
-              La relación con la cúpula de <strong>${clubAnterior}</strong> ha tocado fondo tras filtraciones y desavenencias contractuales. La directiva ha aceptado una oferta a tus espaldas con el <strong>${nuevoDestinoForzado}</strong> y te rescinde la ficha.<br><br>
-              Debes empacar tus pertenencias e incorporarte a la disciplina de <strong>${nuevoDestinoForzado}</strong> de inmediato.
+            <button class="btn-opcion" onclick="ejecutarDecision({club: '${detA.club}'})">Aceptar el traspaso al <strong>${detA.club}</strong></button>
+          </div>
+          <div class="oferta-card">
+            <div class="oferta-header">🏛️ Oferta de ${detB.club}</div>
+            <div class="oferta-detalles">
+              • <strong>Duración:</strong> ${detB.duracion} temporada(s)<br>
+              • <strong>Sueldo:</strong> €${detB.sueldo}M/año | <strong>Rol:</strong> ${detB.rol}
             </div>
-            <button class="btn-primario" onclick="ejecutarDecision({mediaDelta: -1})">Acudir a la presentación oficial (-1 de media)</button>
-          `;
-          return;
-        }
+            <button class="btn-opcion" onclick="ejecutarDecision({club: '${detB.club}'})">Aceptar el traspaso al <strong>${detB.club}</strong></button>
+          </div>
+          <button class="btn-opcion" onclick="ejecutarDecision({mediaDelta: -1})">Negarte a salir y quedarte en la grada del <strong>${player.club}</strong> (-1 de media)</button>
+        `;
+        return;
       }
 
-      let htmlProblemaFIFA = "";
-      if (randomInt(1, 100) <= 22 && player.numeroFicha > 1) {
-        const eventosFIFA = [
-          {
-            titulo: "📑 DESAVENENCIA CONTRACTUAL: PRIMAS IMPAGADAS",
-            desc: `La directiva de ${player.club} se niega a abonarte las primas por objetivos pactadas a inicio de curso alegando problemas de Fair Play Financiero.`,
-            opc1: { txt: "Llevar al club a juicio deportivo y forzar el Transfer Request", delta: -1, msg: "El vestuario se divide y la afición te pita. Quedas transferible (-1 de media)." },
-            opc2: { txt: "Pactar el cobro diferido y centrarte únicamente en competir", delta: 1, msg: "Tu profesionalidad calma las aguas y te ganas el respeto del presidente (+1 de media)." }
-          },
-          {
-            titulo: "🏡 DECISIÓN PERSONAL: INVERSIÓN EMPRESARIAL FUERA DEL CÉSPED",
-            desc: "Un grupo inversor te propone liderar una marca de moda y abrir restaurantes exclusivos en tu ciudad natal.",
-            opc1: { txt: "Invertir tu capital y dedicar tiempo a promocionar la marca", delta: 0, msg: "Creas un imperio comercial exitoso sin alterar tu rendimiento deportivo." },
-            opc2: { txt: "Rechazar distracciones extradeportivas y contratar un preparador personal privado", delta: 1, msg: "Tu enfoque monacal en el fútbol eleva tu rendimiento (+1 de media)." }
-          },
-          {
-            titulo: "⏳ POLÍTICA DE RENOVACIÓN DE VETERANOS",
-            desc: player.edad >= 32 ? `En ${player.club} te ofrecen solo 1 año de contrato con una rebaja del 30% en tu salario.` : `En ${player.club} congelan las negociaciones de renovación hasta final de temporada.`,
-            opc1: { txt: "Aceptar la oferta a la baja para retirarte en este club", delta: 0, msg: "Aceptas tu nuevo rol con tranquilidad institucional." },
-            opc2: { txt: "Romper negociaciones y pedir a tu agente que busque ofertas fuera", delta: 0, msg: "Tu agente empieza a sondear el mercado europeo." }
-          }
-        ];
-        const ef = pickRandom(eventosFIFA);
-        htmlProblemaFIFA = `
-          <div class="cartel-fifa">
-            <strong>${ef.titulo}</strong><br>
-            ${ef.desc}
+      let htmlCirugiaLesion = "";
+      if (player.ultimoEstadoFisico < 0 && randomInt(1, 100) <= 22) {
+        const probExitoCirugia = calcularProbabilidadCirugia();
+        const descTipoLesion = player.tipoUltimaLesion === "grave" 
+          ? "una intervención quirúrgica reconstructiva en la articulación afectada" 
+          : "una cirugía limpiadora de vanguardia en las fibras musculares dañadas";
+
+        htmlCirugiaLesion = `
+          <div class="cartel-clinica">
+            🏥 <strong>PROPUESTA QUIRÚRGICA DE VANGUARDIA</strong><br>
+            Tras la lesión sufrida en esta etapa, un eminente cirujano deportivo te ofrece someterte a ${descTipoLesion}.<br>
+            <small style="color: #67e8f9;">
+              • <strong>Probabilidad estimada de éxito: ${probExitoCirugia}%</strong> (según tu edad de ${player.edad} años, historial de ${player.historialLesiones} lesiones y ${player.numOperaciones} cirugías previas)<br>
+              • <strong>Si sale bien:</strong> Regeneración total y <strong>+2 de media</strong><br>
+              • <strong>Si hay complicaciones:</strong> Secuelas crónicas y <strong>-2 de media</strong>
+            </small>
             <div class="lista-opciones" style="margin-top: 10px;">
-              <button class="btn-opcion" onclick="resolverEventoFIFA(${ef.opc1.delta}, '${ef.opc1.msg}')">
-                📌 ${ef.opc1.txt}
+              <button class="btn-opcion" onclick="ejecutarCirugiaVanguardia(${probExitoCirugia})">
+                💉 <strong>Operarte ahora:</strong> Asumir el riesgo del quirófano (${probExitoCirugia}% éxito)
               </button>
-              <button class="btn-opcion" onclick="resolverEventoFIFA(${ef.opc2.delta}, '${ef.opc2.msg}')">
-                📌 ${ef.opc2.txt}
+            </div>
+          </div>
+        `;
+      }
+
+      let htmlEntrenoIntenso = "";
+      if (player.edad <= 36 && randomInt(1, 100) <= 25) {
+        const probExitoEntreno = calcularProbabilidadEntrenoIntenso();
+        htmlEntrenoIntenso = `
+          <div class="cartel-entreno">
+            🏋️ <strong>MICROCICLO DE ENTRENAMIENTO DE MÁXIMA INTENSIDAD</strong><br>
+            Un preparador físico de élite te propone someterte a dobles sesiones de carga extrema antes de iniciar el próximo curso.<br>
+            <small style="color: #fed7aa;">
+              • <strong>Probabilidad estimada de éxito: ${probExitoEntreno}%</strong> (calculada según tu fatiga acumulada, edad e historial médico)<br>
+              • <strong>Si el cuerpo asimila la carga:</strong> Salto físico y técnico de <strong>+1 o +2 de media</strong><br>
+              • <strong>Si el cuerpo rompe por sobreentrenamiento:</strong> Lesión muscular y <strong>-1 de media</strong>
+            </small>
+            <div class="lista-opciones" style="margin-top: 10px;">
+              <button class="btn-opcion" onclick="ejecutarEntrenoIntenso(${probExitoEntreno})">
+                🔥 <strong>Someterte al entrenamiento extremo:</strong> Forzar tu límite físico (${probExitoEntreno}% éxito)
               </button>
             </div>
           </div>
@@ -2247,7 +2606,7 @@
 
       let htmlOfertaTitan = "";
       const cumpleNivelTitan = (player.edad <= 23 && player.media >= 81 && player.ultimaTemporadaBuena) || (player.media >= 85 && player.ultimaTemporadaBuena);
-      if (cumpleNivelTitan && !clubesEuropaTop.includes(player.club) && randomInt(1, 100) <= 40) {
+      if (cumpleNivelTitan && !clubesEuropaTop.includes(player.club) && randomInt(1, 100) <= 45) {
         const titan = pickRandom(clubesEuropaTop);
         const contratoTitan = generarDetalleContrato(titan);
         htmlOfertaTitan = `
@@ -2319,7 +2678,6 @@
         `;
       }
 
-      // Retirada voluntaria entre 34 y 40 años
       let htmlOpcionRetiroFutbol = "";
       if (player.edad >= 34) {
         let textoRetiro = "";
@@ -2350,7 +2708,6 @@
         `;
       }
 
-      // Retirada voluntaria de selección
       let htmlRetiroSeleccion = "";
       if (player.edad >= 30 && !player.retiradoSeleccion) {
         htmlRetiroSeleccion = `
@@ -2369,9 +2726,7 @@
       const etapaJuvenilMax = (player.modoJuego === 22) ? 10 : 5;
       const etapaPrimeMax = (player.modoJuego === 22) ? 15 : 7;
 
-      if (htmlProblemaFIFA !== "") {
-        htmlOpciones = htmlProblemaFIFA;
-      } else if (htmlOfertaTitan !== "") {
+      if (htmlOfertaTitan !== "") {
         htmlOpciones = htmlOfertaTitan;
       } else if (player.numeroFicha === 1) {
         const offA = pickRandomExcept(clubesEuropaMedios, player.club);
@@ -2428,7 +2783,7 @@
           htmlOpciones = `
             <div style="background: rgba(16, 185, 129, 0.15); border-left: 4px solid #10b981; padding: 14px; margin: 15px 0;">
               🥗 <strong>PLAN DE NUTRICIÓN Y METABOLISMO DE ÉLITE</strong><br>
-              Un nutricionista de prestigio te propone una dieta metabólica estricta. Ayuda a prevenir lesiones en el futuro.<br>
+              Un nutricionista de prestigio te propone una dieta metabólica estricta. Ayuda a prevenir lesiones y mejora la recuperación quirúrgica.<br>
               <small style="color: #94a3b8;">(Riesgo: 70% éxito de +1 de media y blindaje físico / 30% fatiga y perder -1)</small>
             </div>
             <div class="lista-opciones">
@@ -2521,6 +2876,8 @@
         </div>
         <p>Tu agente te presenta las opciones antes de saltar a disputar la siguiente etapa:</p>
         <hr>
+        ${htmlCirugiaLesion}
+        ${htmlEntrenoIntenso}
         ${htmlPeticionPosicion}
         ${htmlOpcionRetiroFutbol}
         ${htmlRetiroSeleccion}
@@ -2528,9 +2885,37 @@
       `;
     }
 
-    function resolverEventoFIFA(deltaMedia, msg) {
-      if (deltaMedia !== 0) aplicarDeltaMedia(deltaMedia);
-      alert(msg);
+    function ejecutarCirugiaVanguardia(probExito) {
+      player.seHaOperado = true;
+      player.numOperaciones += 1;
+      const exito = (randomInt(1, 100) <= probExito);
+      if (exito) {
+        aplicarDeltaMedia(2);
+        player.ultimoEstadoFisico = 1;
+        player.desgasteFisicoAcumulado = Math.max(0, player.desgasteFisicoAcumulado - 3);
+        alert(`¡CIRUGÍA EXITOSA! (${probExito}% prob.) Los cirujanos reconstruyen la zona a la perfección. Vuelves más fuerte que nunca (+2 de media).`);
+      } else {
+        aplicarDeltaMedia(-2);
+        player.ultimoEstadoFisico = -1;
+        player.historialLesiones += 1;
+        alert(`COMPLICACIÓN POSTOPERATORIA. (${100 - probExito}% prob.) La cicatrización se complica y pierdes explosividad (-2 de media).`);
+      }
+      renderDespacho();
+    }
+
+    function ejecutarEntrenoIntenso(probExito) {
+      const exito = (randomInt(1, 100) <= probExito);
+      if (exito) {
+        const subidaEntreno = (player.edad <= 25 && randomInt(1, 100) <= 35) ? 2 : 1;
+        aplicarDeltaMedia(subidaEntreno);
+        player.desgasteFisicoAcumulado += 1;
+        alert(`¡PREPARACIÓN FÍSICA DE ÉLITE! (${probExito}% prob.) Asimilas el entrenamiento extremo y elevas tu techo competitivo (+${subidaEntreno} de media).`);
+      } else {
+        aplicarDeltaMedia(-1);
+        player.ultimoEstadoFisico = -1;
+        player.historialLesiones += 1;
+        alert(`SOBREENTRENAMIENTO Y ROTURA FIBRILAR. (${100 - probExito}% prob.) Tus músculos no aguantan la carga extrema y sufres una lesión (-1 de media).`);
+      }
       renderDespacho();
     }
 
@@ -2675,6 +3060,7 @@
           ${esDefensa ? `<p>• <strong>Rendimiento defensivo:</strong> 🛡️ ${player.recuperacionesTotales} recuperaciones/entradas | 🧤 ${player.porteriasCeroTotales} porterías a cero</p>` : ''}
           ${(!esPortero && !esDefensa) ? `<p>• <strong>Creación y desborde:</strong> 🔑 ${player.pasesClaveTotales} pases clave | ⚡ ${player.regatesTotales} regates | 🎯 ${player.pasesCompletadosTotales} pases completados</p>` : ''}
           <p>• <strong>Internacional con ${player.nacionalidad}:</strong> ${player.partidosSeleccion} partidos (${player.golesSeleccion} goles, ${player.asistenciasSeleccion} asistencias)${player.retiradoSeleccion ? ' <em>(Retirado de selección a los 30+ años)</em>' : ''}</p>
+          <p>• <strong>Historial médico:</strong> ${player.historialLesiones} lesiones sufridas · ${player.numOperaciones} cirugías</p>
           <p>• <strong>Total de Títulos Colectivos:</strong> ${totTitulos} (Club: ${player.titulosClub} | Selección: ${player.titulosSeleccion} [${player.mundialesGanados} FIFA World Cup, ${player.continentalesGanados} Torneos Continentales])</p>
           <p>• <strong>Distinciones individuales:</strong> 🟡 ${player.balonesDeOro} Ballon d'Or | 👟 ${player.botasDeOro} European Golden Shoe | 🧤 ${player.guantesDeOro} Yashin Trophy | ⭐ ${player.vecesOnceIdeal} FIFPRO World 11</p>
           ${esAtacante ? `<p>• <strong>Trofeos de Máximo Goleador:</strong> ⚽ ${player.pichichisLiga} Ligas | ⚽ ${player.pichichisChampions} UEFA Champions League | ⚽ ${player.pichichisMundial} FIFA World Cup</p>` : ''}
